@@ -1,0 +1,617 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Baxter Pearson";
+    Layout = "_LayoutFrontend";
+}
+
+<nav id="navbar" class="nav">
+    <div class="container nav-inner">
+        <div class="nav-row">
+            <a href="#" class="brand nav-top-link"><span class="brand-accent">Baxter</span><span class="brand-white">Pearson.</span>_</a>
+
+            <div class="nav-links nav-desktop">
+                <a href="#" class="nav-item nav-top-link">Home</a>
+                <a href="#about" class="nav-item">About</a>
+                <a href="#services" class="nav-item">My Expertise</a>
+                <a href="#custom-cms" class="nav-item">Custom CMS</a>
+                <a href="#published-work" class="nav-item">Published Work</a>
+                <a href="#widgets" class="nav-item">News Widgets</a>
+                <a href="#testimonials" class="nav-item">Testimonials</a>
+                <a href="#location" class="nav-item">Location</a>
+            </div>
+
+            <button id="menu-button" class="menu-button" aria-label="Toggle menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="mobile-menu" hidden>
+            <a href="#" class="nav-top-link">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">My Expertise</a>
+            <a href="#custom-cms">Custom CMS</a>
+            <a href="#published-work">Published Work</a>
+            <a href="#widgets">News Widgets</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#location">Location</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="full-height-section hero">
+    <div class="hero-shapes" aria-hidden="true">
+        <div class="shape shape-orange-lg"></div>
+        <div class="shape shape-blue"></div>
+        <div class="shape shape-orange-circle"></div>
+    </div>
+
+    <div class="container hero-content">
+        <h1 class="hero-title">
+            <span class="hero-name-wrapper"><span class="hero-name-first" id="hero-name-first">Baxter</span><span class="hero-name-last" id="hero-name-last">Pearson</span></span>
+        </h1>
+        <p class="hero-subtitle" id="hero-subtitle">Fullstack Microsoft Software and Web Developer</p>
+
+        <div class="hero-socials reveal-target" id="hero-socials">
+            <a href="https://www.linkedin.com/in/brpsoft" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="LinkedIn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" /></svg>
+            </a>
+            <a href="https://github.com/baxterp" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+            </a>
+        </div>
+
+        <div class="hero-contact reveal-target" id="hero-contact">
+            <a href="tel:+447800533584" class="contact-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                <span>+447800533584</span>
+            </a>
+            <a href="mailto:baxterrpearson@gmail.com" class="contact-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+                <span>baxterrpearson@gmail.com</span>
+            </a>
+        </div>
+
+        <div class="hero-cms" id="hero-cms">
+            <a href="#custom-cms" class="contact-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></svg>
+                <span>Custom CMS Below</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- About -->
+<section id="about" class="full-height-section section-about">
+    <div class="container">
+        <div class="section-header">
+            <h2>About Me</h2>
+        </div>
+
+        <div class="about-card-wrap">
+            <div class="about-card">
+                <div class="about-card-inner">
+                    <p>I have been a commercial software developer since year 2000. I have experience with many software, and web platforms, encompassing the latest industry trends.</p>
+                    <p>I pride myself on producing software to the highest standards. For examples of my work and services offered please see below.</p>
+                    <p class="mb-0">I will consider new projects of all types which fit my skillset. Please contact me for further discussion.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="full-height-section section-services">
+    <div class="container">
+        <div class="section-header">
+            <h2>My Expertise</h2>
+            <p class="section-subtitle">I offer a wide range of development services with extensive experience in Microsoft technologies.</p>
+        </div>
+
+        <div class="services-grid" id="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></svg>
+                </div>
+                <h3>ASP.NET MVC Razor</h3>
+                <p>Experienced in creating and updating Microsoft MVC Razor web application solutions.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></svg>
+                </div>
+                <h3>ASP.NET MVC Core</h3>
+                <p>Experience since 2019 creating and updating Microsoft MVC Core web application solutions.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" /></svg>
+                </div>
+                <h3>Javascript</h3>
+                <p>Commercial experience in developing and maintaining Javascript for web applications.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" /></svg>
+                </div>
+                <h3>Javascript Frameworks</h3>
+                <p>Commercial experience in developing and maintaining Javascript frameworks, including ReactJS, Angular, and JQuery for web applications.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5V19A9 3 0 0 0 21 19V5" /><path d="M3 12A9 3 0 0 0 21 12" /></svg>
+                </div>
+                <h3>SQL Server</h3>
+                <p>Experience with all versions of Microsoft SQL Server since 2000 release.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" /><path d="m14 4-4 16" /></svg>
+                </div>
+                <h3>C# .NET</h3>
+                <p>Experienced since 2006 creating and updating Microsoft C# .NET solutions.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18" /><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M3 15h18" /></svg>
+                </div>
+                <h3>Transactional SQL</h3>
+                <p>Experience since 2008 using Microsoft T-SQL with many successful commercial projects.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" /></svg>
+                </div>
+                <h3>WPF Applications</h3>
+                <p>Experience since 2010 creating and maintaining Microsoft Windows Presentation Foundation applications.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Custom CMS -->
+<section id="custom-cms" class="full-height-section section-cms">
+    <div class="container">
+        <div class="section-header">
+            <h2>Custom CMS</h2>
+        </div>
+
+        <div class="about-card-wrap">
+            <div class="about-card">
+                <div class="about-card-inner">
+                    <p class="mb-0">A service where I provide a bespoke website design and custom Content Management System (CMS) tailored to each person's needs. Built using the latest Microsoft .NET technologies, with long-term support and web hosting provided as part of the service.</p>
+                    <br />
+                    <p>If you are interested, just contact me using one of the ways provided in the first section above, and I can easily provide a working demo version for you to try out for yourself.</p>
+                    <p class="cms-note">The buttons below provide access to the demo versions of the Custom CMS and Admin Portal, which are readonly.</p>
+                    <div class="cms-grid">
+                        <div class="cms-card">
+                            <div class="cms-image">
+                                <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=800&auto=format&fit=crop" alt="Web design workspace with wireframes and layout sketches" loading="lazy" />
+                            </div>
+                            <div class="cms-card-body">
+                                <a href="https://youtubercms.baxterpearson.co.uk" class="contact-link cms-demo-link" target="_blank" rel="noopener noreferrer">Demo Web Design</a>
+                            </div>
+                        </div>
+                        <div class="cms-card">
+                            <div class="cms-image">
+                                <img src="images/cms-demoadmin.png" alt="Screenshot of the Youtuber CMS demo admin portal home page" loading="lazy" />
+                            </div>
+                            <div class="cms-card-body">
+                                <a href="https://youtubercms.baxterpearson.co.uk/DemoAdmin" class="contact-link cms-demo-link" target="_blank" rel="noopener noreferrer">Demo Custom Admin Portal</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Published Work -->
+<section id="published-work" class="full-height-section section-work">
+    <div class="container">
+        <div class="section-header">
+            <h2>Published Work and Demos</h2>
+            <p class="section-subtitle">A collection of my published work, demos, and contributions to the development community.</p>
+        </div>
+
+        <div class="work-grid" id="work-grid">
+            <div class="work-card">
+                <div class="work-image">
+                    <img src="https://images.unsplash.com/photo-1547082299-de196ea013d6?q=80&w=500&auto=format&fit=crop" alt="OpenAI ChatGPT Integration Demo Site" loading="lazy" />
+                </div>
+                <div class="work-body">
+                    <h3>OpenAI ChatGPT Integration Demo Site</h3>
+                    <p class="work-description">ASP.NET Core application that uses OpenAI's ChatGPT to perform various useful tasks</p>
+                    <div class="work-tech">ASP.NET Core MVC 8.0</div>
+                    <div class="work-tags">
+                        <span>ASP.NET Core</span><span>OpenAI API</span><span>ChatGPT</span>
+                    </div>
+                    <div class="work-links">
+                        <a href="https://openai.baxterpearson.co.uk/" target="_blank" rel="noopener noreferrer" class="work-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+                            Live Demo
+                        </a>
+                        <a href="https://github.com/baxterp/OpenAI.ChatGPT.Examples.Web" target="_blank" rel="noopener noreferrer" class="work-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+                            Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="work-card">
+                <div class="work-image">
+                    <img src="https://images.unsplash.com/photo-1586165368502-1bad197a6461?q=80&w=500&auto=format&fit=crop" alt="Stockfish .NET Chess Demo Site" loading="lazy" />
+                </div>
+                <div class="work-body">
+                    <h3>Stockfish .NET Chess Demo Site</h3>
+                    <p class="work-description">ASP.NET Core MVC 8.0 site which uses the Stockfish 19 chess engine to play chess games against an opponent. It's fully featured, including move validation, game history, AI opponent difficulty levels, dark mode, game analysis, and multiple chessboard designs.</p>
+                    <div class="work-tech">ASP.NET Core MVC 8.0</div>
+                    <div class="work-tags">
+                        <span>ASP.NET Core</span><span>MVC</span><span>Chess Engine</span>
+                    </div>
+                    <div class="work-links">
+                        <a href="https://chess.baxterpearson.co.uk/" target="_blank" rel="noopener noreferrer" class="work-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+                            Live Demo
+                        </a>
+                        <a href="https://github.com/baxterp/Chess.Stockfish.Web" target="_blank" rel="noopener noreferrer" class="work-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+                            Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="work-card">
+                <div class="work-image">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=500&auto=format&fit=crop" alt="This web site" loading="lazy" />
+                </div>
+                <div class="work-body">
+                    <h3>This web site</h3>
+                    <p class="work-description">This website built by me using React JS, and Tailwind CSS with smooth animations and section transitions</p>
+                    <div class="work-tags">
+                        <span>React</span><span>Tailwind CSS</span><span>Vite</span>
+                    </div>
+                    <div class="work-links">
+                        <a href="https://github.com/baxterp/ReactHomesite" target="_blank" rel="noopener noreferrer" class="work-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+                            Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="work-card">
+                <div class="work-image">
+                    <img src="https://images.unsplash.com/photo-1614200179396-2bdb77ebf81b?q=80&w=500&auto=format&fit=crop" alt="Public F1 News API published on RapidAPI.com" loading="lazy" />
+                </div>
+                <div class="work-body">
+                    <h3>Public F1 News API published on RapidAPI.com</h3>
+                    <div class="work-tech">ASP.NET Core 8.0 WebAPI</div>
+                    <div class="work-tags">
+                        <span>API</span><span>F1</span><span>News</span>
+                    </div>
+                    <div class="work-links">
+                        <a href="https://rssapi.baxterpearson.co.uk/api/cachednews/f1news/0/0" target="_blank" rel="noopener noreferrer" class="work-link" data-api-url="https://rssapi.baxterpearson.co.uk/api/cachednews/f1news/0/0" data-api-title="Public F1 News API published on RapidAPI.com - API Results">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+                            Results
+                        </a>
+                        <a href="https://github.com/baxterp/API.NewsFeed" target="_blank" rel="noopener noreferrer" class="work-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+                            Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="work-card">
+                <div class="work-image">
+                    <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?q=80&w=500&auto=format&fit=crop" alt="Public MotoGP News API published on RapidAPI.com" loading="lazy" />
+                </div>
+                <div class="work-body">
+                    <h3>Public MotoGP News API published on RapidAPI.com</h3>
+                    <div class="work-tech">ASP.NET Core 8.0 WebAPI</div>
+                    <div class="work-tags">
+                        <span>API</span><span>MotoGP</span><span>News</span>
+                    </div>
+                    <div class="work-links">
+                        <a href="https://rssapi.baxterpearson.co.uk/api/cachednews/motogpnews/0/0" target="_blank" rel="noopener noreferrer" class="work-link" data-api-url="https://rssapi.baxterpearson.co.uk/api/cachednews/motogpnews/0/0" data-api-title="Public MotoGP News API published on RapidAPI.com - API Results">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+                            Results
+                        </a>
+                        <a href="https://github.com/baxterp/API.NewsFeed" target="_blank" rel="noopener noreferrer" class="work-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+                            Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="work-card">
+                <div class="work-image">
+                    <img src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?q=80&w=500&auto=format&fit=crop" alt="Public Cryptocurrency News API published on RapidAPI.com" loading="lazy" />
+                </div>
+                <div class="work-body">
+                    <h3>Public Cryptocurrency News API published on RapidAPI.com</h3>
+                    <div class="work-tech">ASP.NET Core 8.0 WebAPI</div>
+                    <div class="work-tags">
+                        <span>API</span><span>Cryptocurrency</span><span>News</span>
+                    </div>
+                    <div class="work-links">
+                        <a href="https://rssapi.baxterpearson.co.uk/api/cachednews/cryptonews/0/0" target="_blank" rel="noopener noreferrer" class="work-link" data-api-url="https://rssapi.baxterpearson.co.uk/api/cachednews/cryptonews/0/0" data-api-title="Public Cryptocurrency News API published on RapidAPI.com - API Results">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+                            Results
+                        </a>
+                        <a href="https://github.com/baxterp/API.NewsFeed" target="_blank" rel="noopener noreferrer" class="work-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+                            Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="work-card">
+                <div class="work-image">
+                    <img src="https://images.unsplash.com/photo-1611746869696-d09bce200020?q=80&w=500&auto=format&fit=crop" alt="Secure Messenger published on Github" loading="lazy" />
+                </div>
+                <div class="work-body">
+                    <h3>Secure Messenger published on Github</h3>
+                    <div class="work-tech">WPF .NET 4.8</div>
+                    <div class="work-tags">
+                        <span>Security</span><span>Messaging</span><span>Encryption</span>
+                    </div>
+                    <div class="work-links">
+                        <a href="https://github.com/baxterp/Secure.Messenger" target="_blank" rel="noopener noreferrer" class="work-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+                            Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="work-card">
+                <div class="work-image">
+                    <img src="https://images.unsplash.com/photo-1537432376769-00f5c2f4c8d2?q=80&w=500&auto=format&fit=crop" alt="Dependency Injection Demo published on Github" loading="lazy" />
+                </div>
+                <div class="work-body">
+                    <h3>Dependency Injection Demo published on Github</h3>
+                    <div class="work-tech">WPF .NET 4.8</div>
+                    <div class="work-tags">
+                        <span>Dependency Injection</span><span>Architecture</span><span>Design Patterns</span>
+                    </div>
+                    <div class="work-links">
+                        <a href="https://github.com/baxterp/Dependency.Injection.Demo" target="_blank" rel="noopener noreferrer" class="work-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+                            Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="work-card">
+                <div class="work-image">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=500&auto=format&fit=crop" alt="Winforms Plugins Architecture Demo published on Github" loading="lazy" />
+                </div>
+                <div class="work-body">
+                    <h3>Winforms Plugins Architecture Demo published on Github</h3>
+                    <div class="work-tech">WPF .NET 4.8</div>
+                    <div class="work-tags">
+                        <span>Plugins</span><span>Architecture</span><span>Winforms</span>
+                    </div>
+                    <div class="work-links">
+                        <a href="https://github.com/baxterp/Winforms.Plugins" target="_blank" rel="noopener noreferrer" class="work-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+                            Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- News Widgets Section -->
+<section id="widgets" class="full-height-section bg-[#0e1218]">
+    <div class="container mx-auto px-4 md:px-6">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-white">News Widgets</h2>
+            <p class="mt-4 text-xl text-gray-400 max-w-2xl mx-auto">
+                Here are my Formula 1, Cryptocurrency,
+                Technology, and UK News widgets, which can be embedded in any website. The news sources are
+                updated 24 times per day.
+            </p>
+        </div>
+        <div class="grid grid-cols-1 xl:grid-cols-2 md:grid-cols-1 grid-rows-1 place-items-center gap-2 p-8">
+            <div style="text-align: center;">
+                <div style="padding-bottom: 20px;">F1 News</div>
+                <div>
+                    <iframe scrolling="no" src="https://apitest.baxterpearson.co.uk/Home/F1NewsSmall"
+                            class="iframe loading"></iframe>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <div style="padding-bottom: 20px;">Cryptocurrency News</div>
+                <div>
+                    <iframe scrolling="no" src="https://apitest.baxterpearson.co.uk/Home/CryptoNewsSmall"
+                            class="iframe loading"></iframe>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <div style="padding-bottom: 20px;">Technology News</div>
+                <div>
+                    <iframe scrolling="no" src="https://apitest.baxterpearson.co.uk/Home/TechNewsSmall"
+                            class="iframe loading"></iframe>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <div style="padding-bottom: 20px;">UK News</div>
+                <div>
+                    <iframe scrolling="no" src="https://apitest.baxterpearson.co.uk/Home/UKNewsSmall"
+                            class="iframe loading"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials" class="full-height-section section-testimonials">
+    <div class="container">
+        <div class="section-header">
+            <h2>Testimonials and Comments</h2>
+            <p class="section-subtitle">What clients and colleagues have to say about working with me.</p>
+        </div>
+
+        <div class="testimonials-wrap">
+            <div class="testimonials-image">
+                <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=2400&auto=format&fit=crop" alt="Business colleagues in a meeting" loading="lazy" />
+            </div>
+
+            <div class="carousel" id="carousel">
+                <div class="carousel-viewport">
+                    <div class="carousel-track" id="carousel-track">
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <p class="testimonial-quote">He showed excellent technical ability with Microsoft .NET technologies and a good understanding of the project requirements. He delivered the projects in the agreed timescale and was easy to work with throughout.</p>
+                                <div class="testimonial-author">
+                                    <h4>Nina Mack</h4>
+                                    <p>Managing Director, Worship Digital Limited</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <p class="testimonial-quote">Great person to work with. Very precise and quite helpful in the Mercato Development. We bounce ideas off each other. Pleasure to work with.</p>
+                                <div class="testimonial-author">
+                                    <h4>Kenneth Kiiza</h4>
+                                    <p>Senior Developer</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <p class="testimonial-quote">Baxter consistently delivered high-quality code and innovative solutions to complex problems. His expertise in Microsoft technologies was invaluable to our project success. I would highly recommend him for any software development role.</p>
+                                <div class="testimonial-author">
+                                    <h4>Sarah Johnson</h4>
+                                    <p>Project Manager, Next PLC</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="testimonial-prev" class="carousel-button carousel-prev" aria-label="Previous testimonial">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+                </button>
+                <button id="testimonial-next" class="carousel-button carousel-next" aria-label="Next testimonial">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+                </button>
+            </div>
+
+            <div class="carousel-dots" id="carousel-dots">
+                <button class="dot active" data-index="0" aria-label="Go to testimonial 1"></button>
+                <button class="dot" data-index="1" aria-label="Go to testimonial 2"></button>
+                <button class="dot" data-index="2" aria-label="Go to testimonial 3"></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Location -->
+<section id="location" class="full-height-section section-location">
+    <div class="container">
+        <div class="section-header location-header">
+            <h2>Location</h2>
+            <p class="section-subtitle">Based in Coventry, UK</p>
+        </div>
+
+        <div class="location-grid">
+            <div class="location-card">
+                <h3>Location Details</h3>
+                <div class="location-detail">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>
+                    <div>
+                        <h4>Address</h4>
+                        <p>CV3, Coventry, United Kingdom</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="location-map">
+                <div class="map-overlay" aria-hidden="true"></div>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d38792.12782591447!2d-1.5049728371582074!3d52.39729499999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4870b151701d47c1%3A0x9dc2f08126d0a8ee!2sCoventry%20CV3%2C%20UK!5e0!3m2!1sen!2sus!4v1716835200000!5m2!1sen!2sus&map_id=8f879a0ea603ec0&night_mode=true"
+                        width="100%"
+                        height="100%"
+                        style="border: 0"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="CV3, Coventry, UK Map"></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-inner">
+            <div class="footer-brand"><span class="brand-accent">Baxter</span><span class="brand-white">Pearson.</span>_</div>
+
+            <div class="footer-socials">
+                <a href="https://www.linkedin.com/in/brpsoft" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="LinkedIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" /></svg>
+                </a>
+                <a href="https://github.com/baxterp" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="GitHub">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+                </a>
+            </div>
+
+            <p class="footer-copy">&copy; Baxter Pearson <span id="footer-year">2026</span></p>
+        </div>
+    </div>
+</footer>
+
+<!-- API Results Modal -->
+<div id="api-modal" class="api-modal" hidden>
+    <div class="api-modal-box">
+        <div class="api-modal-header">
+            <div class="api-modal-title-wrap">
+                <h3 id="api-modal-title">API Results</h3>
+                <button id="api-open" class="api-modal-open" title="Open API URL in new tab">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+                    Open API
+                </button>
+            </div>
+            <div class="api-modal-actions">
+                <div class="api-mode-toggle" id="api-mode-toggle" hidden>
+                    <button id="api-mode-pretty" class="api-mode-btn active">Pretty</button>
+                    <button id="api-mode-raw" class="api-mode-btn">Raw</button>
+                </div>
+                <button id="api-copy" class="api-icon-btn" title="Copy to clipboard" hidden>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+                </button>
+                <button id="api-close" class="api-icon-btn" title="Close">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+                </button>
+            </div>
+        </div>
+        <div class="api-modal-body">
+            <div id="api-loading" class="api-loading"><div class="spinner"></div></div>
+            <div id="api-error" class="api-error" hidden></div>
+            <div id="api-content" class="api-content" hidden>
+                <pre id="api-raw" class="api-raw" hidden></pre>
+                <div id="api-pretty" class="api-pretty"></div>
+            </div>
+        </div>
+        <div class="api-modal-footer">
+            <div id="api-meta" class="api-meta"></div>
+            <button id="api-close-bottom" class="api-close-btn">Close</button>
+        </div>
+    </div>
+</div>
+
