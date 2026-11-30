@@ -17,6 +17,7 @@
                 <a href="#custom-cms" class="nav-item">Custom CMS</a>
                 <a href="#published-work" class="nav-item">Published Work</a>
                 <a href="#widgets" class="nav-item">News Widgets</a>
+                <a href="#chat-to-virtual-me" class="nav-item">Chat to virtual me</a>
                 <a href="#testimonials" class="nav-item">Testimonials</a>
                 <a href="#location" class="nav-item">Location</a>
             </div>
@@ -35,6 +36,7 @@
             <a href="#custom-cms">Custom CMS</a>
             <a href="#published-work">Published Work</a>
             <a href="#widgets">News Widgets</a>
+            <a href="#chat-to-virtual-me">Chat to virtual me</a>
             <a href="#testimonials">Testimonials</a>
             <a href="#location">Location</a>
         </div>
@@ -460,6 +462,43 @@
 </section>
 
 
+
+<!-- Chat to virtual me -->
+<section id="chat-to-virtual-me" class="full-height-section section-chat">
+    <div class="container">
+        <div class="section-header">
+            <h2>Chat to virtual me</h2>
+            <p class="section-subtitle">Ask about my experience, expertise, and published work.</p>
+        </div>
+
+        <div class="chat-card">
+            <div class="chat-card-header">
+                <div>
+                    <h3>Virtual Baxter</h3>
+                    <p>AI-powered assistant</p>
+                </div>
+                <span class="chat-status"><span aria-hidden="true"></span> Ready to chat</span>
+            </div>
+
+            <div id="chat-messages" class="chat-messages" role="log" aria-label="Chat conversation" aria-live="polite" aria-relevant="additions text">
+                <div class="chat-message assistant-message">
+                    <span class="chat-message-label">Virtual Baxter</span>
+                    <p>Hi! Send me a message about my work, services, or experience.</p>
+                </div>
+            </div>
+
+            <form id="chat-form" class="chat-form">
+                <label class="visually-hidden" for="chat-input">Your message</label>
+                <textarea id="chat-input" name="prompt" rows="2" maxlength="2000" placeholder="Write your message..." required></textarea>
+                <button id="chat-send" type="submit" class="chat-send">
+                    <span>Send</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z" /><path d="M22 2 11 13" /></svg>
+                </button>
+            </form>
+            <p id="chat-status-message" class="chat-disclaimer" aria-live="polite">Messages are sent to AI to generate a response.</p>
+        </div>
+    </div>
+</section>
 
 <!-- Testimonials -->
 <section id="testimonials" class="full-height-section section-testimonials">

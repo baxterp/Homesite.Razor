@@ -121,6 +121,99 @@
 
   if (slideCount > 0) startAuto();
 
+  /* ---------- Virtual-me chat ---------- */
+  var chatForm = document.getElementById('chat-form');
+  var chatInput = document.getElementById('chat-input');
+  var chatMessages = document.getElementById('chat-messages');
+  var chatSend = document.getElementById('chat-send');
+  var chatStatus = document.getElementById('chat-status-message');
+  var chatHistory = [];
+
+  function appendChatMessage(role, text) {
+    var message = document.createElement('div');
+    message.className = 'chat-message ' + role;
+
+    var label = document.createElement('span');
+    label.className = 'chat-message-label';
+    label.textContent = role === 'user-message' ? 'You' : 'Virtual Baxter';
+
+    var content = document.createElement('p');
+    content.textContent = text;
+
+    message.appendChild(label);
+    message.appendChild(content);
+    chatMessages.appendChild(message);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    return message;
+  }
+
+  function trimChatHistory() {
+    if (chatHistory.length > 12) {
+      chatHistory.splice(0, chatHistory.length - 12);
+    }
+  }
+
+  if (chatForm && chatInput && chatMessages && chatSend) {
+    chatForm.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      var message = chatInput.value.trim();
+      if (!message) return;
+
+      appendChatMessage('user-message', message);
+      chatHistory.push({ role: 'Visitor', content: message });
+      trimChatHistory();
+      chatInput.value = '';
+      chatInput.disabled = true;
+      chatSend.disabled = true;
+      if (chatStatus) chatStatus.textContent = 'Virtual Baxter is thinking...';
+
+      var pendingMessage = appendChatMessage('assistant-message chat-pending', 'Thinking...');
+      var prompt = [
+        'You are Virtual Baxter, a helpful assistant representing Baxter Pearson and this professional portfolio.',
+        'Answer questions about his software development experience, Microsoft technologies, services, and published work. Use only information provided in this portfolio or the conversation. If a detail is not provided, say you do not know rather than inventing it. Keep replies friendly and concise.',
+        'Portfolio context: Baxter Pearson has been a commercial software developer since 2000, specializes in Microsoft software and web development, and is based in Coventry, UK. He considers projects that fit his skillset.',
+        'Recent conversation:',
+        chatHistory.map(function (entry) { return entry.role + ': ' + entry.content; }).join('\n')
+      ].join('\n\n');
+
+      try {
+        var response = await fetch('/api/OpenAI', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: prompt })
+        });
+
+        if (!response.ok) throw new Error('The chat service returned an error.');
+
+        var data = await response.json();
+        if (typeof data.response !== 'string' || !data.response.trim()) {
+          throw new Error('The chat service returned an empty response.');
+        }
+
+        pendingMessage.remove();
+        appendChatMessage('assistant-message', data.response);
+        chatHistory.push({ role: 'Virtual Baxter', content: data.response });
+        trimChatHistory();
+        if (chatStatus) chatStatus.textContent = 'Messages are sent to AI to generate a response.';
+      } catch (error) {
+        pendingMessage.remove();
+        appendChatMessage('assistant-message chat-error', 'Sorry, I could not get a response just now. Please try again.');
+        if (chatStatus) chatStatus.textContent = 'The chat service is temporarily unavailable.';
+      } finally {
+        chatInput.disabled = false;
+        chatSend.disabled = false;
+        chatInput.focus();
+      }
+    });
+
+    chatInput.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        chatForm.requestSubmit();
+      }
+    });
+  }
+
   /* ---------- API results modal ---------- */
   var modal = document.getElementById('api-modal');
   var modalTitle = document.getElementById('api-modal-title');

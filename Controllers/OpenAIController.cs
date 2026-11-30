@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
 using Homesite.Razor.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -6,18 +7,51 @@ namespace Homesite.Razor.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public sealed class OpenAIController(OpenAIService openAIService) : ControllerBase
+public sealed class OpenAIController(
+    OpenAIService openAIService,
+    ILogger<OpenAIController> logger) : ControllerBase
 {
     [HttpPost]
     public async Task<ActionResult<OpenAIResponse>> Post(
         [FromBody] OpenAIRequest request,
         CancellationToken cancellationToken)
     {
-        var response = await openAIService.GetResponseAsync(request.Prompt, cancellationToken);
-        return Ok(new OpenAIResponse(response));
+        try
+        {
+            var response = await openAIService.GetResponseAsync(request.Prompt, cancellationToken);
+            return Ok(new OpenAIResponse(response));
+        }
+        catch (HttpRequestException exception)
+        {
+            logger.LogError(exception, "The OpenAI provider request failed with status {StatusCode}.", exception.StatusCode);
+            return Problem(
+                statusCode: StatusCodes.Status502BadGateway,
+                title: "OpenAI request failed",
+                detail: "The OpenAI provider request failed. Check the server logs and verify the configured API key and model.");
+        }
+        catch (JsonException exception)
+        {
+            logger.LogError(exception, "The OpenAI provider returned an invalid response.");
+            return Problem(
+                statusCode: StatusCodes.Status502BadGateway,
+                title: "Invalid OpenAI response",
+                detail: "The OpenAI provider returned an invalid response. Check the server logs.");
+        }
+        catch (InvalidOperationException exception)
+        {
+            logger.LogError(exception, "The OpenAI service is not configured or returned no text.");
+            return Problem(
+                statusCode: StatusCodes.Status503ServiceUnavailable,
+                title: "OpenAI service unavailable",
+                detail: "The OpenAI service is not configured correctly. Check the server logs and OpenAI configuration.");
+        }
     }
 }
 
-public sealed record OpenAIRequest([property: Required] string Prompt);
+public sealed class OpenAIRequest
+{
+    [Required]
+    public string Prompt { get; init; } = string.Empty;
+}
 
 public sealed record OpenAIResponse(string Response);
