@@ -2136,7 +2136,7 @@ body section.hero::after {
     color: var(--text-muted);
 }
 
-/* ===== Virtual-me chat ===== */
+/* ===== Chat assistant ===== */
 .section-chat {
     background-color: var(--dark-bg);
 }

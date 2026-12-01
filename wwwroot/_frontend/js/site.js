@@ -121,7 +121,7 @@
 
   if (slideCount > 0) startAuto();
 
-  /* ---------- Virtual-me chat ---------- */
+  /* ---------- Chat assistant ---------- */
   var chatForm = document.getElementById('chat-form');
   var chatInput = document.getElementById('chat-input');
   var chatMessages = document.getElementById('chat-messages');
@@ -135,7 +135,7 @@
 
     var label = document.createElement('span');
     label.className = 'chat-message-label';
-    label.textContent = role === 'user-message' ? 'You' : 'Virtual Baxter';
+    label.textContent = role === 'user-message' ? 'You' : 'Chat Assistant';
 
     var content = document.createElement('p');
     content.textContent = text;
@@ -165,7 +165,7 @@
       chatInput.value = '';
       chatInput.disabled = true;
       chatSend.disabled = true;
-      if (chatStatus) chatStatus.textContent = 'Virtual Baxter is thinking...';
+      if (chatStatus) chatStatus.textContent = 'Chat Assistant is thinking...';
 
       var pendingMessage = appendChatMessage('assistant-message chat-pending', 'Thinking...');
       var prompt = chatHistory
@@ -188,7 +188,7 @@
 
         pendingMessage.remove();
         appendChatMessage('assistant-message', data.response);
-        chatHistory.push({ role: 'Virtual Baxter', content: data.response });
+        chatHistory.push({ role: 'Chat Assistant', content: data.response });
         trimChatHistory();
         if (chatStatus) chatStatus.textContent = 'Messages are sent to AI to generate a response.';
       } catch (error) {
