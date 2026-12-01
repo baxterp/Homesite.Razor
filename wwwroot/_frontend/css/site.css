@@ -2138,7 +2138,7 @@ body section.hero::after {
 
 /* ===== Virtual-me chat ===== */
 .section-chat {
-    background-color: var(--dark-bg-2);
+    background-color: var(--dark-bg);
 }
 
 .chat-card {
@@ -2146,10 +2146,17 @@ body section.hero::after {
     max-width: 48rem;
     margin: 0 auto;
     overflow: hidden;
-    border: 1px solid var(--border);
+    border: 1px solid #34445c;
     border-radius: 0.75rem;
-    background: var(--dark-bg);
+    background: #1b2c43;
     box-shadow: 0 12px 30px rgb(0 0 0 / 25%);
+    transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
+}
+
+.chat-card:hover {
+    transform: translateY(-0.25rem) scale(1.02);
+    border-color: rgb(0 200 255 / 0.6);
+    box-shadow: 0 0 1.75rem rgb(0 200 255 / 0.3), 0 0.75rem 1.5rem rgb(0 0 0 / 0.3);
 }
 
 .chat-card-header {
