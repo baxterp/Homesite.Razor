@@ -578,9 +578,9 @@ section > .container {
     color: var(--accent);
 }
 
-    .service-icon svg {
-        width: 2.5rem;
-        height: 2.5rem;
+    .service-icon .material-symbols-outlined {
+        font-size: 2.5rem;
+        line-height: 1;
     }
 
 .service-card h3 {
