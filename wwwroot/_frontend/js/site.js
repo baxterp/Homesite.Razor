@@ -177,7 +177,7 @@
       ].join('\n\n');
 
       try {
-        var response = await fetch('/api/OpenAI', {
+        var response = await fetch('api/OpenAI/GetResponse', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ prompt: prompt })

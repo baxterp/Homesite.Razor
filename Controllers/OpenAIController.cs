@@ -6,12 +6,12 @@ using Microsoft.AspNetCore.Mvc;
 namespace Homesite.Razor.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
 public sealed class OpenAIController(
     OpenAIService openAIService,
     ILogger<OpenAIController> logger) : ControllerBase
 {
     [HttpPost]
+    [Route("api/OpenAI/GetResponse")]
     public async Task<ActionResult<OpenAIResponse>> Post(
         [FromBody] OpenAIRequest request,
         CancellationToken cancellationToken)
