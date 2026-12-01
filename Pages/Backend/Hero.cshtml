@@ -10,37 +10,43 @@
         <p>Edit the content and contact links displayed in the homepage hero section.</p>
 
         <form id="hero-form">
-            <div class="mb-3">
-                <label for="hero-title" class="form-label">Title</label>
-                <input id="hero-title" class="form-control" type="text" required />
-            </div>
-            <div class="mb-3">
-                <label for="hero-subtitle" class="form-label">Subtitle</label>
-                <input id="hero-subtitle" class="form-control" type="text" required />
-            </div>
-            <div class="mb-3">
-                <label for="hero-background-image-url" class="form-label">Background image URL</label>
-                <input id="hero-background-image-url" class="form-control" type="text" />
-            </div>
-            <div class="mb-3">
-                <label for="hero-background-image-alt-text" class="form-label">Background image alt text</label>
-                <input id="hero-background-image-alt-text" class="form-control" type="text" />
-            </div>
-            <div class="mb-3">
-                <label for="hero-linkedin-homepage" class="form-label">LinkedIn URL</label>
-                <input id="hero-linkedin-homepage" class="form-control" type="url" />
-            </div>
-            <div class="mb-3">
-                <label for="hero-github-homepage" class="form-label">GitHub URL</label>
-                <input id="hero-github-homepage" class="form-control" type="url" />
-            </div>
-            <div class="mb-3">
-                <label for="hero-telephone-number" class="form-label">Telephone number</label>
-                <input id="hero-telephone-number" class="form-control" type="tel" />
-            </div>
-            <div class="mb-3">
-                <label for="hero-email-address" class="form-label">Email address</label>
-                <input id="hero-email-address" class="form-control" type="email" />
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="hero-title" class="form-label">Title</label>
+                        <input id="hero-title" class="form-control" type="text" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="hero-subtitle" class="form-label">Subtitle</label>
+                        <input id="hero-subtitle" class="form-control" type="text" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="hero-background-image-url" class="form-label">Background image URL</label>
+                        <input id="hero-background-image-url" class="form-control" type="text" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="hero-background-image-alt-text" class="form-label">Background image alt text</label>
+                        <input id="hero-background-image-alt-text" class="form-control" type="text" />
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="hero-linkedin-homepage" class="form-label">LinkedIn URL</label>
+                        <input id="hero-linkedin-homepage" class="form-control" type="url" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="hero-github-homepage" class="form-label">GitHub URL</label>
+                        <input id="hero-github-homepage" class="form-control" type="url" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="hero-telephone-number" class="form-label">Telephone number</label>
+                        <input id="hero-telephone-number" class="form-control" type="tel" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="hero-email-address" class="form-label">Email address</label>
+                        <input id="hero-email-address" class="form-control" type="email" />
+                    </div>
+                </div>
             </div>
             <button id="hero-save" type="submit" class="btn btn-primary">Save changes</button>
             <span id="hero-status" class="ms-3" role="status" aria-live="polite"></span>
