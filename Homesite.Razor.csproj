@@ -9,10 +9,15 @@
   <ItemGroup>
     <Folder Include="DataFiles\" />
     <Folder Include="wwwroot\_frontend\images\hero\" />
+    <Folder Include="wwwroot\_frontend\images\userImages\" />
   </ItemGroup>
 
   <ItemGroup>
     <None Include=".github\copilot-instructions.md" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="15.1.1" />
   </ItemGroup>
 
 </Project>
