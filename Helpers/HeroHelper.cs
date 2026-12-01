@@ -41,7 +41,7 @@ namespace Homesite.Razor.Helpers
             {
                 Title = "Baxter Pearson",
                 Subtitle = "Fullstack Microsoft Software and Web Developer",
-                BackgroundImageUrl = "/images/hero-bg.jpg",
+                BackgroundImageUrl = "/_frontend/images/hero/hero-bg.jpg",
                 BackgroundImageAltText = "",
                 LinkedInHomepage = "https://www.linkedin.com/in/brpsoft",
                 GitHubHomepage = "https://github.com/baxterp",
