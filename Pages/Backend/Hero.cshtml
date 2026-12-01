@@ -4,3 +4,118 @@
     Layout = "_Layout";
 }
 
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <h1>Hero Section</h1>
+        <p>Edit the content and contact links displayed in the homepage hero section.</p>
+
+        <form id="hero-form">
+            <div class="mb-3">
+                <label for="hero-title" class="form-label">Title</label>
+                <input id="hero-title" class="form-control" type="text" required />
+            </div>
+            <div class="mb-3">
+                <label for="hero-subtitle" class="form-label">Subtitle</label>
+                <input id="hero-subtitle" class="form-control" type="text" required />
+            </div>
+            <div class="mb-3">
+                <label for="hero-background-image-url" class="form-label">Background image URL</label>
+                <input id="hero-background-image-url" class="form-control" type="text" />
+            </div>
+            <div class="mb-3">
+                <label for="hero-background-image-alt-text" class="form-label">Background image alt text</label>
+                <input id="hero-background-image-alt-text" class="form-control" type="text" />
+            </div>
+            <div class="mb-3">
+                <label for="hero-linkedin-homepage" class="form-label">LinkedIn URL</label>
+                <input id="hero-linkedin-homepage" class="form-control" type="url" />
+            </div>
+            <div class="mb-3">
+                <label for="hero-github-homepage" class="form-label">GitHub URL</label>
+                <input id="hero-github-homepage" class="form-control" type="url" />
+            </div>
+            <div class="mb-3">
+                <label for="hero-telephone-number" class="form-label">Telephone number</label>
+                <input id="hero-telephone-number" class="form-control" type="tel" />
+            </div>
+            <div class="mb-3">
+                <label for="hero-email-address" class="form-label">Email address</label>
+                <input id="hero-email-address" class="form-control" type="email" />
+            </div>
+            <button id="hero-save" type="submit" class="btn btn-primary">Save changes</button>
+            <span id="hero-status" class="ms-3" role="status" aria-live="polite"></span>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (() => {
+            const form = document.getElementById("hero-form");
+            const saveButton = document.getElementById("hero-save");
+            const status = document.getElementById("hero-status");
+            const fields = {
+                title: document.getElementById("hero-title"),
+                subtitle: document.getElementById("hero-subtitle"),
+                backgroundImageUrl: document.getElementById("hero-background-image-url"),
+                backgroundImageAltText: document.getElementById("hero-background-image-alt-text"),
+                linkedInHomepage: document.getElementById("hero-linkedin-homepage"),
+                gitHubHomepage: document.getElementById("hero-github-homepage"),
+                telephoneNumber: document.getElementById("hero-telephone-number"),
+                emailAddress: document.getElementById("hero-email-address")
+            };
+            const endpoint = "/api/Hero";
+
+            async function loadHero() {
+                status.textContent = "Loading hero data...";
+                saveButton.disabled = true;
+
+                try {
+                    const response = await fetch(endpoint);
+                    if (!response.ok) {
+                        throw new Error("Unable to load hero data.");
+                    }
+
+                    const model = await response.json();
+                    Object.entries(fields).forEach(([property, input]) => {
+                        input.value = model[property] ?? "";
+                    });
+                    status.textContent = "";
+                    saveButton.disabled = false;
+                } catch (error) {
+                    status.textContent = error.message;
+                }
+            }
+
+            form.addEventListener("submit", async (event) => {
+                event.preventDefault();
+                saveButton.disabled = true;
+                status.textContent = "Saving...";
+
+                const model = Object.fromEntries(
+                    Object.entries(fields).map(([property, input]) => [property, input.value])
+                );
+
+                try {
+                    const response = await fetch(endpoint, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(model)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error("Unable to save hero data.");
+                    }
+
+                    status.textContent = "Hero data saved.";
+                } catch (error) {
+                    status.textContent = error.message;
+                } finally {
+                    saveButton.disabled = false;
+                }
+            });
+
+            loadHero();
+        })();
+    </script>
+}

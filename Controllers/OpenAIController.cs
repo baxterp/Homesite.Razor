@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
 using Homesite.Razor.Helpers;
 using Homesite.Razor.Services;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Homesite.Razor.Controllers;
@@ -9,7 +10,7 @@ namespace Homesite.Razor.Controllers;
 [ApiController]
 public sealed class OpenAIController(
     OpenAIService openAIService,
-    ChatAssistantHelper chatAssistantHelper,
+    IWebHostEnvironment environment,
     ILogger<OpenAIController> logger) : ControllerBase
 {
     [HttpPost]
@@ -20,7 +21,7 @@ public sealed class OpenAIController(
     {
         try
         {
-            var assistantModel = chatAssistantHelper.GetChatAssistantData();
+            var assistantModel = ChatAssistantHelper.GetChatAssistantData(environment.ContentRootPath);
             if (assistantModel is null || string.IsNullOrWhiteSpace(assistantModel.ChatAssistantPrompt))
             {
                 logger.LogError("Unable to load a valid chat assistant prompt.");

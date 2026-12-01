@@ -7,7 +7,7 @@ namespace Homesite.Razor.Models
         public SiteDataModel()
         {
             Hero = HeroHelper.GetDefaultHeroData();
-            ChatAssistant = new ChatAssistantModel();
+            ChatAssistant = ChatAssistantHelper.GetDefaultChatAssistantData();
         }
         public HeroModel Hero { get; set; }
         public ChatAssistantModel ChatAssistant { get; set; }

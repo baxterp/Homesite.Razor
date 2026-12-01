@@ -1,29 +1,22 @@
 ﻿using System.Text.Json;
 using Homesite.Razor.Models;
-using Microsoft.AspNetCore.Hosting;
 
 namespace Homesite.Razor.Helpers
 {
-    public class ChatAssistantHelper
+    public static class ChatAssistantHelper
     {
-        private readonly string _chatAssistantFilePath;
-
-        public ChatAssistantHelper(IWebHostEnvironment environment)
+        public static ChatAssistantModel? GetChatAssistantData(string contentRootPath)
         {
-            _chatAssistantFilePath = Path.Combine(environment.ContentRootPath, "DataFiles", "ChatAssistant.json");
-        }
-
-        public ChatAssistantModel? GetChatAssistantData()
-        {
+            var chatAssistantFilePath = GetChatAssistantFilePath(contentRootPath);
             try
             {
-                if (!File.Exists(_chatAssistantFilePath))
+                if (!File.Exists(chatAssistantFilePath))
                 {
                     var chatAssistantModel = GetDefaultChatAssistantData();
-                    return SaveChatAssistantData(chatAssistantModel) ? chatAssistantModel : null;
+                    return SaveChatAssistantData(contentRootPath, chatAssistantModel) ? chatAssistantModel : null;
                 }
 
-                var json = File.ReadAllText(_chatAssistantFilePath);
+                var json = File.ReadAllText(chatAssistantFilePath);
                 return string.IsNullOrWhiteSpace(json)
                     ? null
                     : JsonSerializer.Deserialize<ChatAssistantModel>(json);
@@ -34,7 +27,7 @@ namespace Homesite.Razor.Helpers
             }
         }
 
-        public ChatAssistantModel GetDefaultChatAssistantData()
+        public static ChatAssistantModel GetDefaultChatAssistantData()
         {
             return new ChatAssistantModel
             {
@@ -42,11 +35,12 @@ namespace Homesite.Razor.Helpers
             };
         }
 
-        public bool SaveChatAssistantData(ChatAssistantModel chatAssistantModel)
+        public static bool SaveChatAssistantData(string contentRootPath, ChatAssistantModel chatAssistantModel)
         {
             try
             {
-                var directoryPath = Path.GetDirectoryName(_chatAssistantFilePath);
+                var chatAssistantFilePath = GetChatAssistantFilePath(contentRootPath);
+                var directoryPath = Path.GetDirectoryName(chatAssistantFilePath);
                 if (directoryPath is not null)
                 {
                     Directory.CreateDirectory(directoryPath);
@@ -56,13 +50,18 @@ namespace Homesite.Razor.Helpers
                 {
                     WriteIndented = true
                 });
-                File.WriteAllText(_chatAssistantFilePath, json);
+                File.WriteAllText(chatAssistantFilePath, json);
                 return true;
             }
             catch (Exception)
             {
                 return false;
             }
+        }
+
+        private static string GetChatAssistantFilePath(string contentRootPath)
+        {
+            return Path.Combine(contentRootPath, "DataFiles", "ChatAssistant.json");
         }
     }
 }
