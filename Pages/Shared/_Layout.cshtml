@@ -16,17 +16,20 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Backend/Index">Home</a>
                         </li>
                         <li class="nav-item dropdown">
                             <button class="nav-link dropdown-toggle admin-dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 Edit Sections
                             </button>
                             <ul class="dropdown-menu admin-dropdown-menu">
-                                <li><a class="dropdown-item" asp-page="/Backend/ChatAssistant">Chat Assistant</a></li>
-                                <li><a class="dropdown-item" asp-page="/Backend/Hero">Hero</a></li>
-                                <li><a class="dropdown-item" asp-page="/Backend/ImageUpload">Image Upload</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/Backend/ChatAssistant">Chat Assistant</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/Backend/Hero">Hero</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/Backend/About">About</a></li>
                             </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Backend/ImageUpload">Upload Images</a>
                         </li>
                     </ul>
                 </div>
@@ -41,7 +44,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - Homesite.Razor - <a asp-area="" asp-page="/Privacy">Privacy</a>
+             &copy; 2026 - Homesite.Razor - <a asp-area="" asp-page="/Privacy">Privacy</a>
         </div>
     </footer>
 

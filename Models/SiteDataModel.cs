@@ -8,8 +8,10 @@ namespace Homesite.Razor.Models
         {
             Hero = HeroHelper.GetDefaultHeroData();
             ChatAssistant = ChatAssistantHelper.GetDefaultChatAssistantData();
+            About = AboutHelper.GetDefaultAboutData();
         }
         public HeroModel Hero { get; set; }
+        public AboutModel About { get; set; }
         public ChatAssistantModel ChatAssistant { get; set; }
     }
 }
