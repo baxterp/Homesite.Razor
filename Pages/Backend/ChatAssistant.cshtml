@@ -1,0 +1,78 @@
+﻿@page "/Admin/ChatAssistant"
+@model Homesite.Razor.Pages.Backend.ChatAssistantModel
+@{
+    Layout = "_Layout";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <h1>Chat Assistant</h1>
+        <p>Edit the prompt used to guide the chat assistant.</p>
+
+        <form id="chat-assistant-form">
+            <div class="mb-3">
+                <label for="chat-assistant-prompt" class="form-label">Assistant prompt</label>
+                <textarea id="chat-assistant-prompt" class="form-control" rows="10" required></textarea>
+            </div>
+            <button id="chat-assistant-save" type="submit" class="btn btn-primary">Save changes</button>
+            <span id="chat-assistant-status" class="ms-3" role="status" aria-live="polite"></span>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (() => {
+            const form = document.getElementById("chat-assistant-form");
+            const promptInput = document.getElementById("chat-assistant-prompt");
+            const saveButton = document.getElementById("chat-assistant-save");
+            const status = document.getElementById("chat-assistant-status");
+            const endpoint = "/api/ChatAssistant";
+
+            async function loadAssistant() {
+                status.textContent = "Loading assistant prompt...";
+                saveButton.disabled = true;
+
+                try {
+                    const response = await fetch(endpoint);
+                    if (!response.ok) {
+                        throw new Error("Unable to load the assistant prompt.");
+                    }
+
+                    const model = await response.json();
+                    promptInput.value = model.chatAssistantPrompt ?? "";
+                    status.textContent = "";
+                    saveButton.disabled = false;
+                } catch (error) {
+                    status.textContent = error.message;
+                }
+            }
+
+            form.addEventListener("submit", async (event) => {
+                event.preventDefault();
+                saveButton.disabled = true;
+                status.textContent = "Saving...";
+
+                try {
+                    const response = await fetch(endpoint, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ chatAssistantPrompt: promptInput.value })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error("Unable to save the assistant prompt.");
+                    }
+
+                    status.textContent = "Assistant prompt saved.";
+                } catch (error) {
+                    status.textContent = error.message;
+                } finally {
+                    saveButton.disabled = false;
+                }
+            });
+
+            loadAssistant();
+        })();
+    </script>
+}

@@ -1,9 +1,11 @@
+using Homesite.Razor.Helpers;
 using Homesite.Razor.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+builder.Services.AddSingleton<ChatAssistantHelper>();
 builder.Services.AddControllers();
 builder.Services.AddHttpClient<OpenAIService>();
 
