@@ -719,7 +719,7 @@ section > .container {
     }
 
 .section-testimonials {
-    background-color: var(--dark-bg);
+    background-color: var(--dark-bg-2);
 }
 
 .testimonials-wrap {
@@ -775,7 +775,7 @@ section > .container {
 
 .carousel {
     position: relative;
-    background-color: var(--dark-bg);
+    background-color: var(--dark-bg-2);
 }
 
 .carousel-viewport {
@@ -915,7 +915,7 @@ section > .container {
     }
 
 .section-location {
-    background-color: var(--dark-bg-2);
+    background-color: var(--dark-bg);
     align-items: center;
 }
 
