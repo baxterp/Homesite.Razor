@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
+using Homesite.Razor.Helpers;
 using Homesite.Razor.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -8,6 +9,7 @@ namespace Homesite.Razor.Controllers;
 [ApiController]
 public sealed class OpenAIController(
     OpenAIService openAIService,
+    ChatAssistantHelper chatAssistantHelper,
     ILogger<OpenAIController> logger) : ControllerBase
 {
     [HttpPost]
@@ -18,7 +20,18 @@ public sealed class OpenAIController(
     {
         try
         {
-            var response = await openAIService.GetResponseAsync(request.Prompt, cancellationToken);
+            var assistantModel = chatAssistantHelper.GetChatAssistantData();
+            if (assistantModel is null || string.IsNullOrWhiteSpace(assistantModel.ChatAssistantPrompt))
+            {
+                logger.LogError("Unable to load a valid chat assistant prompt.");
+                return Problem(
+                    statusCode: StatusCodes.Status500InternalServerError,
+                    title: "Chat assistant is not configured",
+                    detail: "The assistant prompt could not be loaded. Check the server configuration and logs.");
+            }
+
+            var prompt = $"{assistantModel.ChatAssistantPrompt}\n\nConversation:\n{request.Prompt}";
+            var response = await openAIService.GetResponseAsync(prompt, cancellationToken);
             return Ok(new OpenAIResponse(response));
         }
         catch (HttpRequestException exception)

@@ -168,13 +168,9 @@
       if (chatStatus) chatStatus.textContent = 'Virtual Baxter is thinking...';
 
       var pendingMessage = appendChatMessage('assistant-message chat-pending', 'Thinking...');
-      var prompt = [
-        'You are Virtual Baxter, a helpful assistant representing Baxter Pearson and this professional portfolio.',
-        'Answer questions about his software development experience, Microsoft technologies, services, and published work. Use only information provided in this portfolio or the conversation. If a detail is not provided, say you do not know rather than inventing it. Keep replies friendly and concise.',
-        'Portfolio context: Baxter Pearson has been a commercial software developer since 2000, specializes in Microsoft software and web development, and is based in Coventry, UK. He considers projects that fit his skillset. He is very skilled at electric guitar, and is a general all round great guy',
-        'Recent conversation:',
-        chatHistory.map(function (entry) { return entry.role + ': ' + entry.content; }).join('\n')
-      ].join('\n\n');
+      var prompt = chatHistory
+        .map(function (entry) { return entry.role + ': ' + entry.content; })
+        .join('\n');
 
       try {
         var response = await fetch('api/OpenAI/GetResponse', {
