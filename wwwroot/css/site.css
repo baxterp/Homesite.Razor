@@ -79,6 +79,48 @@ body.admin-theme > .container {
     cursor: pointer;
 }
 
+.admin-navbar .admin-navbar-toggler {
+    padding: 0.55rem 0.7rem;
+    border: 1px solid rgb(154 171 194 / 42%);
+    border-radius: 0.65rem;
+    background: var(--admin-surface);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%), 0 4px 12px rgb(0 0 0 / 16%);
+}
+
+.admin-navbar .admin-navbar-toggler:focus {
+    border-color: var(--admin-accent);
+    box-shadow: 0 0 0 3px rgb(101 214 196 / 18%);
+}
+
+.admin-navbar-toggle-icon,
+.admin-navbar-toggle-icon::before,
+.admin-navbar-toggle-icon::after {
+    display: block;
+    width: 1.25rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--admin-text);
+}
+
+.admin-navbar-toggle-icon {
+    position: relative;
+}
+
+.admin-navbar-toggle-icon::before,
+.admin-navbar-toggle-icon::after {
+    position: absolute;
+    left: 0;
+    content: "";
+}
+
+.admin-navbar-toggle-icon::before {
+    top: -0.4rem;
+}
+
+.admin-navbar-toggle-icon::after {
+    top: 0.4rem;
+}
+
 .admin-navbar .admin-dropdown-menu {
     min-width: 13rem;
     padding: 0.45rem;
