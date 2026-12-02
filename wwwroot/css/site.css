@@ -112,11 +112,18 @@ body.admin-theme > .container {
 }
 
 @media (min-width: 768px) {
+    .admin-editor-notification {
+        width: 100%;
+        max-width: 1100px;
+        margin-right: 0;
+        margin-left: 0;
+    }
+
     .admin-editor-main {
         width: 100%;
         max-width: 1100px;
-        margin-right: auto;
-        margin-left: auto;
+        margin-right: 0;
+        margin-left: 0;
         padding-top: 1.5rem !important;
         padding-bottom: 1.5rem !important;
         padding-right: 1.5rem !important;

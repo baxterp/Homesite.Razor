@@ -6,11 +6,11 @@
 
 @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
 {
-    <div class="alert admin-notification admin-notification-success" role="status">@Model.StatusMessage</div>
+    <div class="alert admin-notification admin-notification-success admin-editor-notification" role="status">@Model.StatusMessage</div>
 }
 @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
 {
-    <div class="alert admin-notification admin-notification-error" role="alert">@Model.ErrorMessage</div>
+    <div class="alert admin-notification admin-notification-error admin-editor-notification" role="alert">@Model.ErrorMessage</div>
 }
 <main role="main" class="pb-3 admin-main admin-editor-main">
     <div class="row justify-content-center">
