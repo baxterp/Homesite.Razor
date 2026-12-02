@@ -161,6 +161,61 @@ body.admin-theme > .container {
     background-color: var(--admin-accent-hover);
 }
 
+.admin-notification {
+    opacity: 1;
+    transform-origin: top center;
+    animation: notification-enter 320ms ease-out both;
+}
+
+.admin-notification-success {
+    border-color: #198754;
+    background-color: #146c43;
+    color: #fff;
+}
+
+.admin-notification-error {
+    border-color: #dc3545;
+    background-color: #b02a37;
+    color: #fff;
+}
+
+.admin-notification.is-dismissing {
+    animation: notification-exit 400ms ease-in both;
+    pointer-events: none;
+}
+
+@keyframes notification-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-0.75rem) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes notification-exit {
+    to {
+        opacity: 0;
+        max-height: 0;
+        margin-top: 0;
+        margin-bottom: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        border-width: 0;
+        transform: translateY(-0.5rem) scale(0.98);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-notification,
+    .admin-notification.is-dismissing {
+        animation-duration: 1ms;
+    }
+}
+
 .admin-theme .footer {
     position: static;
     margin-top: auto;
