@@ -111,6 +111,15 @@ body.admin-theme > .container {
     box-shadow: 0 24px 60px rgb(0 0 0 / 22%);
 }
 
+@media (min-width: 768px) {
+    .admin-editor-main {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+        padding-right: 1.5rem !important;
+        padding-left: 1.5rem !important;
+    }
+}
+
 .admin-theme h1,
 .admin-theme h2,
 .admin-theme h3,
