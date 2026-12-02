@@ -287,6 +287,7 @@ body.admin-theme > .container {
 }
 
 .image-selector-current-preview {
+    display: block;
     width: 120px;
     height: 72px;
     border: 1px solid var(--admin-border);

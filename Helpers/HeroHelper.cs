@@ -56,7 +56,7 @@ namespace Homesite.Razor.Helpers
             {
                 var heroFilePath = GetHeroFilePath(contentRootPath);
                 var directoryPath = Path.GetDirectoryName(heroFilePath);
-                if (directoryPath is not null)
+                if (directoryPath is not null  && !Directory.Exists(directoryPath))
                 {
                     Directory.CreateDirectory(directoryPath);
                 }

@@ -4,13 +4,17 @@ namespace Homesite.Razor.Models
 {
     public class SiteDataModel
     {
-        public SiteDataModel()
+        private readonly IWebHostEnvironment _environment;
+        public SiteDataModel(IWebHostEnvironment environment)
         {
-            Hero = HeroHelper.GetDefaultHeroData();
-            ChatAssistant = ChatAssistantHelper.GetDefaultChatAssistantData();
-            About = AboutHelper.GetDefaultAboutData();
-            PublishedWork = PublishedWorkModelHelper.GetDefaultPublishedWorkData();
+            _environment = environment;
+
+            Hero = HeroHelper.GetHeroData(_environment.ContentRootPath);
+            ChatAssistant = ChatAssistantHelper.GetChatAssistantData(_environment.ContentRootPath);
+            About = AboutHelper.GetAboutData(_environment.ContentRootPath);
+            PublishedWork = PublishedWorkModelHelper.GetPublishedWorkData(_environment.ContentRootPath);
         }
+
         public HeroModel Hero { get; set; }
         public AboutModel About { get; set; }
         public PublishedWorkModel PublishedWork { get; set; }

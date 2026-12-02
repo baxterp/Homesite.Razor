@@ -16,10 +16,9 @@ namespace Homesite.Razor.Pages
 
         public void OnGet()
         {
-            SiteDataModel = new SiteDataModel();
+            SiteDataModel = new SiteDataModel(_environment);
         }
 
         public SiteDataModel SiteDataModel { get; set; }
-        //public PublishedWorkModel PublishedWork { get; set; } = new();
     }
 }
