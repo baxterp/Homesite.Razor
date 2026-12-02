@@ -301,6 +301,47 @@ body.admin-theme > .container {
     gap: 1rem;
 }
 
+.image-selector-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    color: var(--admin-muted);
+}
+
+.image-selector-folder-crumb,
+.image-selector-folder-button {
+    border: 1px solid var(--admin-border);
+    border-radius: 0.4rem;
+    background: var(--admin-surface-raised);
+    color: var(--admin-text);
+}
+
+.image-selector-folder-crumb {
+    padding: 0.3rem 0.65rem;
+}
+
+.image-selector-folder-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+}
+
+.image-selector-folder-button {
+    padding: 0.55rem 0.8rem;
+    text-align: left;
+}
+
+.image-selector-folder-crumb:hover,
+.image-selector-folder-button:hover,
+.image-selector-folder-crumb:focus-visible,
+.image-selector-folder-button:focus-visible {
+    border-color: var(--admin-accent);
+    color: var(--admin-accent);
+}
+
 .image-selector-option {
     min-width: 0;
     padding: 0.5rem;

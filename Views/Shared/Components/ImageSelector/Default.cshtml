@@ -18,22 +18,9 @@
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    @if (Model.Images.Count == 0)
-                    {
-                        <p class="mb-0">No supported images were found in the images folder.</p>
-                    }
-                    else
-                    {
-                        <div class="image-selector-grid">
-                            @foreach (var image in Model.Images)
-                            {
-                                <button type="button" class="image-selector-option" data-image-url="@image.Url" data-image-name="@image.DisplayName" aria-pressed="@(image.Url == Model.CurrentValue ? "true" : "false")">
-                                    <img src="@image.Url" alt="" loading="lazy" />
-                                    <span>@image.DisplayName</span>
-                                </button>
-                            }
-                        </div>
-                    }
+                    <nav class="image-selector-breadcrumb" aria-label="Image folders" data-image-selector-breadcrumb></nav>
+                    <div class="image-selector-browser" data-image-selector-browser data-current-value="@Model.CurrentValue"></div>
+                    <script type="application/json" data-image-selector-tree>@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.RootFolder))</script>
                 </div>
             </div>
         </div>
@@ -46,21 +33,108 @@
             const emptyMessage = selector.querySelector("[data-image-selector-empty]");
             const preview = selector.querySelector("[data-image-selector-preview]");
             const modalElement = selector.querySelector(".image-selector-modal");
+            const browser = selector.querySelector("[data-image-selector-browser]");
+            const breadcrumb = selector.querySelector("[data-image-selector-breadcrumb]");
+            const folderTree = JSON.parse(selector.querySelector("[data-image-selector-tree]").textContent);
+            let currentFolder = folderTree;
+
+            const navigateTo = folder => {
+                currentFolder = folder;
+                breadcrumb.replaceChildren();
+                const rootButton = document.createElement("button");
+                rootButton.type = "button";
+                rootButton.className = "image-selector-folder-crumb";
+                rootButton.textContent = "Images";
+                rootButton.addEventListener("click", () => navigateTo(folderTree));
+                breadcrumb.append(rootButton);
+
+                const folderPath = [];
+                if (folder.RelativePath) {
+                    let path = "";
+                    for (const segment of folder.RelativePath.split("/")) {
+                        path = path ? `${path}/${segment}` : segment;
+                        folderPath.push(path);
+                    }
+                }
+
+                for (const path of folderPath) {
+                    const folderItem = findFolder(folderTree, path);
+                    if (!folderItem) continue;
+                    const separator = document.createElement("span");
+                    separator.textContent = "/";
+                    breadcrumb.append(separator);
+                    const crumb = document.createElement("button");
+                    crumb.type = "button";
+                    crumb.className = "image-selector-folder-crumb";
+                    crumb.textContent = folderItem.Name;
+                    crumb.addEventListener("click", () => navigateTo(folderItem));
+                    breadcrumb.append(crumb);
+                }
+
+                browser.replaceChildren();
+                if (folder.Folders.length) {
+                    const folders = document.createElement("div");
+                    folders.className = "image-selector-folder-list";
+                    for (const child of folder.Folders) {
+                        const button = document.createElement("button");
+                        button.type = "button";
+                        button.className = "image-selector-folder-button";
+                        button.textContent = `📁 ${child.Name}`;
+                        button.addEventListener("click", () => navigateTo(child));
+                        folders.append(button);
+                    }
+                    browser.append(folders);
+                }
+
+                if (folder.Images.length) {
+                    const images = document.createElement("div");
+                    images.className = "image-selector-grid";
+                    for (const image of folder.Images) {
+                        const button = document.createElement("button");
+                        button.type = "button";
+                        button.className = "image-selector-option";
+                        button.dataset.imageUrl = image.Url;
+                        button.dataset.imageName = image.DisplayName;
+                        button.setAttribute("aria-pressed", image.Url === browser.dataset.currentValue ? "true" : "false");
+                        const thumbnail = document.createElement("img");
+                        thumbnail.src = image.Url;
+                        thumbnail.alt = "";
+                        thumbnail.loading = "lazy";
+                        const name = document.createElement("span");
+                        name.textContent = image.DisplayName;
+                        button.append(thumbnail, name);
+                        button.addEventListener("click", () => {
+                            input.value = image.Url;
+                            preview.src = image.Url;
+                            preview.classList.remove("d-none");
+                            emptyMessage?.remove();
+                            input.dispatchEvent(new Event("change", { bubbles: true }));
+                            bootstrap.Modal.getOrCreateInstance(modalElement).hide();
+                        });
+                        images.append(button);
+                    }
+                    browser.append(images);
+                } else if (!folder.Folders.length) {
+                    const message = document.createElement("p");
+                    message.className = "mb-0";
+                    message.textContent = "This folder contains no supported images or subfolders.";
+                    browser.append(message);
+                }
+            };
+
+            const findFolder = (folder, relativePath) => {
+                if (folder.RelativePath === relativePath) return folder;
+                for (const child of folder.Folders) {
+                    const match = findFolder(child, relativePath);
+                    if (match) return match;
+                }
+                return null;
+            };
+
+            navigateTo(folderTree);
 
             selector.querySelector("[data-image-selector-open]").addEventListener("click", () => {
                 bootstrap.Modal.getOrCreateInstance(modalElement).show();
-            });
-            selector.querySelectorAll("[data-image-url]").forEach(option => {
-                option.addEventListener("click", () => {
-                    input.value = option.dataset.imageUrl;
-                    preview.src = option.dataset.imageUrl;
-                    preview.classList.remove("d-none");
-                    emptyMessage?.remove();
-                    selector.querySelectorAll("[data-image-url]").forEach(item => item.setAttribute("aria-pressed", "false"));
-                    option.setAttribute("aria-pressed", "true");
-                    input.dispatchEvent(new Event("change", { bubbles: true }));
-                    bootstrap.Modal.getOrCreateInstance(modalElement).hide();
-                });
             });
         })();
     </script>

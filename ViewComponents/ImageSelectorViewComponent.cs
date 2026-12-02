@@ -20,29 +20,51 @@ namespace Homesite.Razor.ViewComponents
         public IViewComponentResult Invoke(string fieldName, string fieldId, string? currentValue)
         {
             var imageRoot = Path.Combine(_environment.WebRootPath, "_frontend", "images");
-            var images = Directory.Exists(imageRoot)
-                ? Directory.EnumerateFiles(imageRoot, "*", new EnumerationOptions
+            var rootFolder = Directory.Exists(imageRoot)
+                ? BuildFolder(imageRoot, imageRoot)
+                : new ImageSelectorFolder(string.Empty, string.Empty, [], []);
+
+            return View(new ImageSelectorViewModel(fieldName, fieldId, currentValue ?? string.Empty, rootFolder));
+        }
+
+        private static ImageSelectorFolder BuildFolder(string imageRoot, string directory)
+        {
+            var folders = Directory.EnumerateDirectories(directory, "*", new EnumerationOptions
+                {
+                    IgnoreInaccessible = true,
+                    AttributesToSkip = FileAttributes.ReparsePoint
+                })
+                .Select(path => BuildFolder(imageRoot, path))
+                .OrderBy(folder => folder.Name, StringComparer.OrdinalIgnoreCase)
+                .ToArray();
+
+            var images = Directory.EnumerateFiles(directory, "*", new EnumerationOptions
                     {
-                        RecurseSubdirectories = true,
                         IgnoreInaccessible = true,
                         AttributesToSkip = FileAttributes.ReparsePoint
                     })
                     .Where(path => SupportedExtensions.Contains(Path.GetExtension(path)))
                     .Select(path =>
                     {
-                        var relativePath = Path.GetRelativePath(imageRoot, path);
+                        var relativePath = Path.GetRelativePath(imageRoot, path).Replace(Path.DirectorySeparatorChar, '/');
                         var url = "/_frontend/images/" + string.Join("/", relativePath
                             .Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
                             .Select(Uri.EscapeDataString));
-                        return new ImageSelectorItem(url, relativePath.Replace(Path.DirectorySeparatorChar, '/'));
+                        return new ImageSelectorItem(url, Path.GetFileName(path));
                     })
                     .OrderBy(image => image.DisplayName, StringComparer.OrdinalIgnoreCase)
-                    .ToArray()
-                : [];
+                    .ToArray();
 
-            return View(new ImageSelectorViewModel(fieldName, fieldId, currentValue ?? string.Empty, images));
+            var relativePath = Path.GetRelativePath(imageRoot, directory).Replace(Path.DirectorySeparatorChar, '/');
+            return new ImageSelectorFolder(relativePath == "." ? string.Empty : relativePath, Path.GetFileName(directory), folders, images);
         }
     }
+
+    public sealed record ImageSelectorFolder(
+        string RelativePath,
+        string Name,
+        IReadOnlyList<ImageSelectorFolder> Folders,
+        IReadOnlyList<ImageSelectorItem> Images);
 
     public sealed record ImageSelectorItem(string Url, string DisplayName);
 
@@ -50,5 +72,5 @@ namespace Homesite.Razor.ViewComponents
         string FieldName,
         string FieldId,
         string CurrentValue,
-        IReadOnlyList<ImageSelectorItem> Images);
+        ImageSelectorFolder RootFolder);
 }
