@@ -1,0 +1,64 @@
+@model Homesite.Razor.ViewComponents.ImageSelectorViewModel
+
+<div class="image-selector" data-image-selector data-field-id="@Model.FieldId" data-field-name="@Model.FieldName">
+    <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+        <button type="button" class="btn btn-outline-primary" data-image-selector-open>Select image</button>
+        <span class="image-selector-current-path" data-image-selector-path>@(string.IsNullOrWhiteSpace(Model.CurrentValue) ? "No image selected" : Model.CurrentValue)</span>
+        <img class="image-selector-current-preview" data-image-selector-preview src="@Model.CurrentValue" alt="Current background image preview" hidden />
+    </div>
+
+    <div class="modal fade image-selector-modal" tabindex="-1" aria-label="Select an image" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content admin-modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5">Select an image</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    @if (Model.Images.Count == 0)
+                    {
+                        <p class="mb-0">No supported images were found in the images folder.</p>
+                    }
+                    else
+                    {
+                        <div class="image-selector-grid">
+                            @foreach (var image in Model.Images)
+                            {
+                                <button type="button" class="image-selector-option" data-image-url="@image.Url" data-image-name="@image.DisplayName" aria-pressed="@(image.Url == Model.CurrentValue ? "true" : "false")">
+                                    <img src="@image.Url" alt="" loading="lazy" />
+                                    <span>@image.DisplayName</span>
+                                </button>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            const selector = document.currentScript.closest("[data-image-selector]");
+            const input = document.getElementById(selector.dataset.fieldId);
+            const path = selector.querySelector("[data-image-selector-path]");
+            const preview = selector.querySelector("[data-image-selector-preview]");
+            const modalElement = selector.querySelector(".image-selector-modal");
+
+            selector.querySelector("[data-image-selector-open]").addEventListener("click", () => {
+                bootstrap.Modal.getOrCreateInstance(modalElement).show();
+            });
+            selector.querySelectorAll("[data-image-url]").forEach(option => {
+                option.addEventListener("click", () => {
+                    input.value = option.dataset.imageUrl;
+                    path.textContent = option.dataset.imageName;
+                    preview.src = option.dataset.imageUrl;
+                    preview.hidden = false;
+                    selector.querySelectorAll("[data-image-url]").forEach(item => item.setAttribute("aria-pressed", "false"));
+                    option.setAttribute("aria-pressed", "true");
+                    input.dispatchEvent(new Event("change", { bubbles: true }));
+                    bootstrap.Modal.getOrCreateInstance(modalElement).hide();
+                });
+            });
+        })();
+    </script>
+</div>

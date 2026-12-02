@@ -31,8 +31,14 @@
                             <input asp-for="Hero.Subtitle" id="hero-subtitle" class="form-control" type="text" required />
                         </div>
                         <div class="mb-3">
-                            <label for="hero-background-image-url" class="form-label">Background image URL</label>
-                            <input asp-for="Hero.BackgroundImageUrl" id="hero-background-image-url" class="form-control" type="text" />
+                            <label for="Hero_BackgroundImageUrl" class="form-label">Background image</label>
+                            <input asp-for="Hero.BackgroundImageUrl" id="Hero_BackgroundImageUrl" type="hidden" />
+                            @await Component.InvokeAsync("ImageSelector", new
+                            {
+                                fieldName = "Hero.BackgroundImageUrl",
+                                fieldId = "Hero_BackgroundImageUrl",
+                                currentValue = Model.Hero.BackgroundImageUrl
+                            })
                         </div>
                         <div class="mb-3">
                             <label for="hero-background-image-alt-text" class="form-label">Background image alt text</label>
