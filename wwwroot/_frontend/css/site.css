@@ -710,9 +710,90 @@ section > .container {
         color: var(--text);
     }
 
-    .work-link svg {
+    .work-link .work-icon {
+        width: 16px;
+        height: 16px;
         margin-right: 0.25rem;
+        flex: 0 0 16px;
+        position: relative;
+        display: inline-block;
+        color: currentColor;
     }
+
+    .work-icon-external {
+        width: 14px !important;
+        height: 14px !important;
+        margin: 1px 0.375rem 1px 1px !important;
+        border: 1.6px solid currentColor;
+        border-top: 0;
+        border-right: 0;
+        border-radius: 0 0 0 2px;
+    }
+
+        .work-icon-external::before {
+            content: "";
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            top: -1px;
+            right: -1px;
+            border-top: 1.6px solid currentColor;
+            border-right: 1.6px solid currentColor;
+        }
+
+        .work-icon-external::after {
+            content: "";
+            position: absolute;
+            width: 10px;
+            height: 1.6px;
+            top: 4px;
+            right: 0;
+            background: currentColor;
+            transform: rotate(-45deg);
+            transform-origin: right center;
+        }
+
+    .work-icon-github {
+        width: 14px !important;
+        height: 14px !important;
+        margin: 1px 0.375rem 1px 1px !important;
+        border-radius: 50% 50% 45% 45%;
+        background: currentColor;
+        transform: translateY(1px);
+    }
+
+        .work-icon-github::before,
+        .work-icon-github::after {
+            content: "";
+            position: absolute;
+            top: -1px;
+            width: 6px;
+            height: 6px;
+            background: currentColor;
+            border-radius: 1px;
+        }
+
+        .work-icon-github::before {
+            left: 1px;
+            transform: rotate(-25deg);
+        }
+
+        .work-icon-github::after {
+            right: 1px;
+            transform: rotate(25deg);
+        }
+
+        .work-icon-github > span {
+            position: absolute;
+            left: 3px;
+            bottom: -3px;
+            width: 8px;
+            height: 6px;
+            border-left: 1.5px solid currentColor;
+            border-right: 1.5px solid currentColor;
+            border-bottom: 1.5px solid currentColor;
+            border-radius: 0 0 2px 2px;
+        }
 
 .section-testimonials {
     background-color: var(--dark-bg-2);
