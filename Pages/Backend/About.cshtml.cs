@@ -28,9 +28,10 @@ namespace Homesite.Razor.Pages.Backend
 
         public IActionResult OnPostSave()
         {
-            if (string.IsNullOrWhiteSpace(About.Title) || string.IsNullOrWhiteSpace(About.Caption))
+            if (string.IsNullOrWhiteSpace(About.Title) || string.IsNullOrWhiteSpace(About.Caption1) 
+                || string.IsNullOrWhiteSpace(About.Caption2) || string.IsNullOrWhiteSpace(About.Caption3))
             {
-                ErrorMessage = "The title and caption are required.";
+                ErrorMessage = "The title and all captions are required.";
                 return Page();
             }
 

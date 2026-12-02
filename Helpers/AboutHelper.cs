@@ -32,7 +32,9 @@ namespace Homesite.Razor.Helpers
             return new AboutModel
             {
                 Title = "About Me",
-                Caption = "I have been a commercial software developer since year 2000. I have experience with many software, and web platforms, encompassing the latest industry trends.\n\nI pride myself on producing software to the highest standards. For examples of my work and services offered please see below.\n\nI will consider new projects of all types which fit my skillset. Please contact me for further discussion."
+                Caption1 = "I have been a commercial software developer since year 2000. I have experience with many software, and web platforms, encompassing the latest industry trends.\n\nI pride myself on producing software to the highest standards. For examples of my work and services offered please see below.\n\nI will consider new projects of all types which fit my skillset. Please contact me for further discussion.",
+                Caption2 = "I pride myself on producing software to the highest standards. For examples of my work and services offered please see below.",
+                Caption3 = "I will consider new projects of all types which fit my skillset. Please contact me for further discussion."
             };
         }
 
