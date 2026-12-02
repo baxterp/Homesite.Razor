@@ -162,6 +162,8 @@ body.admin-theme > .container {
 }
 
 .admin-notification {
+    margin-top: 1rem;
+    margin-bottom: 3px;
     opacity: 1;
     transform-origin: top center;
     animation: notification-enter 320ms ease-out both;
