@@ -226,12 +226,12 @@
 <section id="published-work" class="full-height-section section-work">
     <div class="container">
         <div class="section-header">
-            <h2>@Model.PublishedWork.Title</h2>
-            <p class="section-subtitle">@Model.PublishedWork.Caption</p>
+            <h2>@Model.SiteDataModel.PublishedWork.Title</h2>
+            <p class="section-subtitle">@Model.SiteDataModel.PublishedWork.Caption</p>
         </div>
 
         <div class="work-grid" id="work-grid">
-            @foreach (var card in Model.PublishedWork.WorkCards)
+            @foreach (var card in Model.SiteDataModel.PublishedWork.WorkCards)
             {
             <div class="work-card">
                 <div class="work-image">
@@ -283,7 +283,6 @@
                                 }
                                 @link.Label
                             </a>
-                                    
                             }
                         }
                     </div>

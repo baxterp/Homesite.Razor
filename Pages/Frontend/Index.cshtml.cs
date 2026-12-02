@@ -17,11 +17,9 @@ namespace Homesite.Razor.Pages
         public void OnGet()
         {
             SiteDataModel = new SiteDataModel();
-            PublishedWork = PublishedWorkModelHelper.GetPublishedWorkData(_environment.ContentRootPath)
-                ?? PublishedWorkModelHelper.GetDefaultPublishedWorkData();
         }
 
         public SiteDataModel SiteDataModel { get; set; }
-        public PublishedWorkModel PublishedWork { get; set; } = new();
+        //public PublishedWorkModel PublishedWork { get; set; } = new();
     }
 }
