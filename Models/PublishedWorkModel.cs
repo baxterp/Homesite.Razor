@@ -4,6 +4,6 @@
     {
         public string Title { get; set; } = string.Empty;
         public string Caption { get; set; } = string.Empty;
-        public IEnumerable<WorkCardModel> WorkCards { get; set; } = Enumerable.Empty<WorkCardModel>();
+        public List<WorkCardModel> WorkCards { get; set; } = [];
     }
 }

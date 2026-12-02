@@ -254,12 +254,10 @@
                         }
                     </div>
                     <div class="work-links">
-                        @foreach (var link in card.Links)
+                        @if (card.ButtonLink is not null && !string.IsNullOrWhiteSpace(card.ButtonLink.Url))
                         {
-                            @if (!string.IsNullOrWhiteSpace(link.ApiUrl))
-                            {
-                            <a href="@link.Url" target="_blank" rel="noopener noreferrer" class="work-link" data-api-url="@link.ApiUrl" data-api-title="@link.ApiTitle">
-                                @if (link.Label is "Live Demo" or "Results")
+                            <a href="@card.ButtonLink.Url" target="_blank" rel="noopener noreferrer" class="work-link">
+                                @if (card.ButtonLink.Label is "Live Demo" or "Results")
                                 {
                                     <span class="work-icon work-icon-external" aria-hidden="true"></span>
                                 }
@@ -267,23 +265,15 @@
                                 {
                                     <span class="work-icon work-icon-github" aria-hidden="true"><span></span></span>
                                 }
-                                @link.Label
+                                @card.ButtonLink.Label
                             </a>
-                            }
-                            else
-                            {
-                            <a href="@link.Url" target="_blank" rel="noopener noreferrer" class="work-link">
-                                @if (link.Label is "Live Demo" or "Results")
-                                {
-                                    <span class="work-icon work-icon-external" aria-hidden="true"></span>
-                                }
-                                else
-                                {
-                                    <span class="work-icon work-icon-github" aria-hidden="true"><span></span></span>
-                                }
-                                @link.Label
+                        }
+                        @if (card.ApiLink is not null && !string.IsNullOrWhiteSpace(card.ApiLink.Url))
+                        {
+                            <a href="@card.ApiLink.Url" target="_blank" rel="noopener noreferrer" class="work-link" data-api-url="@card.ApiLink.ApiUrl" data-api-title="@card.ApiLink.ApiTitle">
+                                <span class="work-icon work-icon-external" aria-hidden="true"></span>
+                                @card.ApiLink.Label
                             </a>
-                            }
                         }
                     </div>
                 </div>

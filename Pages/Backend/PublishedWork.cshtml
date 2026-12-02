@@ -1,0 +1,176 @@
+@page "/Backend/PublishedWork"
+@model Homesite.Razor.Pages.Backend.PublishedWorkModel
+@{
+    Layout = "_Layout";
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+{
+    <div class="alert admin-notification admin-notification-success admin-editor-notification" role="status">@Model.StatusMessage</div>
+}
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <div class="alert admin-notification admin-notification-error admin-editor-notification" role="alert">@Model.ErrorMessage</div>
+}
+<main role="main" class="pb-3 admin-main admin-editor-main published-work-editor-main">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <h1>Published Work Section</h1>
+            <p>Edit the title, caption, and work cards displayed in the Published Work section.</p>
+
+            <form method="post" asp-page-handler="Save">
+                <div class="mb-3">
+                    <label asp-for="PublishedWork.Title" class="form-label">Title</label>
+                    <input asp-for="PublishedWork.Title" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="PublishedWork.Caption" class="form-label">Caption</label>
+                    <textarea asp-for="PublishedWork.Caption" class="form-control" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Save section details</button>
+            </form>
+
+            <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+                <h2 class="h4 mb-0">Work Cards</h2>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addWorkCardModal">Add Work Card</button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped align-middle published-work-card-table">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col">Title</th>
+                            <th scope="col">Image</th>
+                            <th scope="col">ImageAltText</th>
+                            <th scope="col">Description</th>
+                            <th scope="col">Technology</th>
+                            <th scope="col">Tags</th>
+                            <th scope="col">ButtonLink Label</th>
+                            <th scope="col">ButtonLink Url</th>
+                            <th scope="col">ApiLink Label</th>
+                            <th scope="col">ApiLink Url</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (var i = 0; i < Model.PublishedWork.WorkCards.Count; i++)
+                        {
+                            var card = Model.PublishedWork.WorkCards[i];
+                            <tr>
+                                <td>@card.Title</td>
+                                <td>
+                                    @if (!string.IsNullOrWhiteSpace(card.ImageUrl))
+                                    {
+                                        <img src="@card.ImageUrl" alt="@card.ImageAltText" class="published-work-card-image" />
+                                    }
+                                </td>
+                                <td>@card.ImageAltText</td>
+                                <td class="published-work-cell-wrap">@card.Description</td>
+                                <td>@card.Technology</td>
+                                <td>@string.Join(", ", card.Tags)</td>
+                                <td>@card.ButtonLink.Label</td>
+                                <td class="published-work-cell-wrap">@card.ButtonLink.Url</td>
+                                <td>@card.ApiLink?.Label</td>
+                                <td class="published-work-cell-wrap">@card.ApiLink?.Url</td>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <button type="button" class="btn btn-sm btn-outline-primary"
+                                                data-bs-toggle="modal" data-bs-target="#updateWorkCardModal"
+                                                data-index="@i" data-title="@card.Title" data-image-url="@card.ImageUrl"
+                                                data-image-alt-text="@card.ImageAltText" data-description="@card.Description"
+                                                data-technology="@card.Technology" data-tags="@string.Join("\n", card.Tags)"
+                                                data-button-label="@card.ButtonLink.Label" data-button-url="@card.ButtonLink.Url"
+                                                data-api-label="@card.ApiLink?.Label" data-api-url="@card.ApiLink?.Url"
+                                                data-api-data-url="@card.ApiLink?.ApiUrl" data-api-title="@card.ApiLink?.ApiTitle">
+                                            Update
+                                        </button>
+                                        <form method="post" asp-page-handler="Delete" onsubmit="return confirm('Delete this work card?');">
+                                            <input type="hidden" name="index" value="@i" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div class="modal fade" id="addWorkCardModal" tabindex="-1" aria-labelledby="addWorkCardModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content admin-modal-content">
+            <form method="post" asp-page-handler="Add">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="addWorkCardModalLabel">Add Work Card</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <partial name="_WorkCardFields" for="EditCard" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Work Card</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="updateWorkCardModal" tabindex="-1" aria-labelledby="updateWorkCardModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content admin-modal-content">
+            <form method="post" asp-page-handler="Update">
+                <input type="hidden" asp-for="EditIndex" />
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="updateWorkCardModalLabel">Update Work Card</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <partial name="_WorkCardFields" for="EditCard" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const updateWorkCardModal = document.getElementById("updateWorkCardModal");
+        updateWorkCardModal.addEventListener("show.bs.modal", event => {
+            const button = event.relatedTarget;
+            if (!button) {
+                return;
+            }
+            const fields = {
+                "EditCard.Title": "title",
+                "EditCard.ImageUrl": "imageUrl",
+                "EditCard.ImageAltText": "imageAltText",
+                "EditCard.Description": "description",
+                "EditCard.Technology": "technology",
+                "EditCard.ButtonLink.Label": "buttonLabel",
+                "EditCard.ButtonLink.Url": "buttonUrl",
+                "EditCard.ApiLink.Label": "apiLabel",
+                "EditCard.ApiLink.Url": "apiUrl",
+                "EditCard.ApiLink.ApiUrl": "apiDataUrl",
+                "EditCard.ApiLink.ApiTitle": "apiTitle"
+            };
+
+            document.getElementById("EditIndex").value = button.dataset.index;
+            for (const [fieldId, dataKey] of Object.entries(fields)) {
+                updateWorkCardModal.querySelector(`[name="${fieldId}"]`).value = button.dataset[dataKey] || "";
+            }
+            updateWorkCardModal.querySelector('[name="EditCardTagsText"]').value = button.dataset.tags || "";
+        });
+
+        @if (Model.ModalToShow is not null)
+        {
+            <text>bootstrap.Modal.getOrCreateInstance(document.getElementById("@Model.ModalToShow")) .show();</text>
+        }
+    </script>
+}

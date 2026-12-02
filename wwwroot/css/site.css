@@ -173,6 +173,45 @@ body.admin-theme > .container {
     }
 }
 
+@media (min-width: 768px) {
+    .published-work-editor-main {
+        max-width: min(96vw, 1800px);
+    }
+}
+
+.published-work-card-table {
+    min-width: 2400px;
+    table-layout: fixed;
+}
+
+.published-work-card-table th,
+.published-work-card-table td {
+    min-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.published-work-card-table .published-work-card-image {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 0.4rem;
+}
+
+.published-work-card-table th:nth-child(4),
+.published-work-card-table td:nth-child(4),
+.published-work-card-table th:nth-child(6),
+.published-work-card-table td:nth-child(6) {
+    min-width: 300px;
+}
+
+.published-work-links-table {
+    min-width: 900px;
+}
+
 .admin-theme h1,
 .admin-theme h2,
 .admin-theme h3,
@@ -196,6 +235,50 @@ body.admin-theme > .container {
     --bs-table-bg: transparent;
     --bs-table-color: var(--admin-text);
     border-color: var(--admin-border);
+}
+
+.admin-theme .published-work-card-table {
+    --bs-table-color: var(--admin-text);
+    --bs-table-bg: var(--admin-surface);
+    --bs-table-striped-color: var(--admin-text);
+    --bs-table-striped-bg: var(--admin-surface-raised);
+    --bs-table-hover-color: var(--admin-text);
+    --bs-table-hover-bg: #20304a;
+    color: var(--admin-text);
+}
+
+.admin-theme .published-work-card-table > tbody > tr:nth-of-type(odd) > * {
+    background-color: var(--admin-surface-raised);
+    color: var(--admin-text);
+}
+
+.admin-theme .published-work-card-table > tbody > tr:nth-of-type(even) > * {
+    background-color: var(--admin-surface);
+    color: var(--admin-text);
+}
+
+.admin-theme .published-work-card-table > :not(caption) > * > * {
+    border-color: var(--admin-border);
+}
+
+.admin-theme .admin-modal-content {
+    border: 1px solid var(--admin-border);
+    background-color: var(--admin-surface);
+    color: var(--admin-text);
+}
+
+.admin-theme .admin-modal-content .modal-header,
+.admin-theme .admin-modal-content .modal-footer {
+    border-color: var(--admin-border);
+    background-color: var(--admin-surface-raised);
+}
+
+.admin-theme .admin-modal-content .modal-body {
+    background-color: var(--admin-surface);
+}
+
+.admin-theme .admin-modal-content .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
 }
 
 .admin-theme .form-control,

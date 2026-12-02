@@ -12,8 +12,8 @@ namespace Homesite.Razor.Helpers
             {
                 if (!File.Exists(publishedWorkFilePath))
                 {
-                    var publishedWorkData = GetDefaultPublishedWorkData();
-                    return SavePublishedWorkData(contentRootPath, publishedWorkData) ? publishedWorkData : null;
+                    var defaultPublishedWorkData = GetDefaultPublishedWorkData();
+                    return SavePublishedWorkData(contentRootPath, defaultPublishedWorkData) ? defaultPublishedWorkData : null;
                 }
 
                 var json = File.ReadAllText(publishedWorkFilePath);
@@ -43,11 +43,7 @@ namespace Homesite.Razor.Helpers
                         Description = "ASP.NET Core application that uses OpenAI's ChatGPT to perform various useful tasks",
                         Technology = "ASP.NET Core MVC 8.0",
                         Tags = ["ASP.NET Core", "OpenAI API", "ChatGPT"],
-                        Links =
-                        [
-                            new WorkLinkModel { Label = "Live Demo", Url = "https://openai.baxterpearson.co.uk/" },
-                            new WorkLinkModel { Label = "Code", Url = "https://github.com/baxterp/OpenAI.ChatGPT.Examples.Web" }
-                        ]
+                        ButtonLink = new WorkLinkModel { Label = "Live Demo", Url = "https://openai.baxterpearson.co.uk/" }
                     },
                     new WorkCardModel
                     {
@@ -57,11 +53,7 @@ namespace Homesite.Razor.Helpers
                         Description = "ASP.NET Core MVC 8.0 site which uses the Stockfish 19 chess engine to play chess games against an opponent. It's fully featured, including move validation, game history, AI opponent difficulty levels, dark mode, game analysis, and multiple chessboard designs.",
                         Technology = "ASP.NET Core MVC 8.0",
                         Tags = ["ASP.NET Core", "MVC", "Chess Engine"],
-                        Links =
-                        [
-                            new WorkLinkModel { Label = "Live Demo", Url = "https://chess.baxterpearson.co.uk/" },
-                            new WorkLinkModel { Label = "Code", Url = "https://github.com/baxterp/Chess.Stockfish.Web" }
-                        ]
+                        ButtonLink = new WorkLinkModel { Label = "Live Demo", Url = "https://chess.baxterpearson.co.uk/" }
                     },
                     new WorkCardModel
                     {
@@ -70,10 +62,7 @@ namespace Homesite.Razor.Helpers
                         ImageAltText = "This web site",
                         Description = "This website built by me using React JS, and Tailwind CSS with smooth animations and section transitions",
                         Tags = ["React", "Tailwind CSS", "Vite"],
-                        Links =
-                        [
-                            new WorkLinkModel { Label = "Code", Url = "https://github.com/baxterp/ReactHomesite" }
-                        ]
+                        ButtonLink = new WorkLinkModel { Label = "Code", Url = "https://github.com/baxterp/ReactHomesite" }
                     },
                     new WorkCardModel
                     {
@@ -82,11 +71,8 @@ namespace Homesite.Razor.Helpers
                         ImageAltText = "Public F1 News API published on RapidAPI.com",
                         Technology = "ASP.NET Core 8.0 WebAPI",
                         Tags = ["API", "F1", "News"],
-                        Links =
-                        [
-                            new WorkLinkModel { Label = "Results", Url = "https://rssapi.baxterpearson.co.uk/api/cachednews/f1news/0/0", ApiUrl = "https://rssapi.baxterpearson.co.uk/api/cachednews/f1news/0/0", ApiTitle = "Public F1 News API published on RapidAPI.com - API Results" },
-                            new WorkLinkModel { Label = "Code", Url = "https://github.com/baxterp/API.NewsFeed" }
-                        ]
+                        ButtonLink = new WorkLinkModel { Label = "Code", Url = "https://github.com/baxterp/API.NewsFeed" },
+                        ApiLink = new WorkLinkModel { Label = "Results", Url = "https://rssapi.baxterpearson.co.uk/api/cachednews/f1news/0/0", ApiUrl = "https://rssapi.baxterpearson.co.uk/api/cachednews/f1news/0/0", ApiTitle = "Public F1 News API published on RapidAPI.com - API Results" }
                     },
                     new WorkCardModel
                     {
@@ -95,11 +81,8 @@ namespace Homesite.Razor.Helpers
                         ImageAltText = "Public MotoGP News API published on RapidAPI.com",
                         Technology = "ASP.NET Core 8.0 WebAPI",
                         Tags = ["API", "MotoGP", "News"],
-                        Links =
-                        [
-                            new WorkLinkModel { Label = "Results", Url = "https://rssapi.baxterpearson.co.uk/api/cachednews/motogpnews/0/0", ApiUrl = "https://rssapi.baxterpearson.co.uk/api/cachednews/motogpnews/0/0", ApiTitle = "Public MotoGP News API published on RapidAPI.com - API Results" },
-                            new WorkLinkModel { Label = "Code", Url = "https://github.com/baxterp/API.NewsFeed" }
-                        ]
+                        ButtonLink = new WorkLinkModel { Label = "Code", Url = "https://github.com/baxterp/API.NewsFeed" },
+                        ApiLink = new WorkLinkModel { Label = "Results", Url = "https://rssapi.baxterpearson.co.uk/api/cachednews/motogpnews/0/0", ApiUrl = "https://rssapi.baxterpearson.co.uk/api/cachednews/motogpnews/0/0", ApiTitle = "Public MotoGP News API published on RapidAPI.com - API Results" }
                     },
                     new WorkCardModel
                     {
@@ -108,11 +91,8 @@ namespace Homesite.Razor.Helpers
                         ImageAltText = "Public Cryptocurrency News API published on RapidAPI.com",
                         Technology = "ASP.NET Core 8.0 WebAPI",
                         Tags = ["API", "Cryptocurrency", "News"],
-                        Links =
-                        [
-                            new WorkLinkModel { Label = "Results", Url = "https://rssapi.baxterpearson.co.uk/api/cachednews/cryptonews/0/0", ApiUrl = "https://rssapi.baxterpearson.co.uk/api/cachednews/cryptonews/0/0", ApiTitle = "Public Cryptocurrency News API published on RapidAPI.com - API Results" },
-                            new WorkLinkModel { Label = "Code", Url = "https://github.com/baxterp/API.NewsFeed" }
-                        ]
+                        ButtonLink = new WorkLinkModel { Label = "Code", Url = "https://github.com/baxterp/API.NewsFeed" },
+                        ApiLink = new WorkLinkModel { Label = "Results", Url = "https://rssapi.baxterpearson.co.uk/api/cachednews/cryptonews/0/0", ApiUrl = "https://rssapi.baxterpearson.co.uk/api/cachednews/cryptonews/0/0", ApiTitle = "Public Cryptocurrency News API published on RapidAPI.com - API Results" }
                     },
                     new WorkCardModel
                     {
@@ -121,10 +101,7 @@ namespace Homesite.Razor.Helpers
                         ImageAltText = "Secure Messenger published on Github",
                         Technology = "WPF .NET 4.8",
                         Tags = ["Security", "Messaging", "Encryption"],
-                        Links =
-                        [
-                            new WorkLinkModel { Label = "Code", Url = "https://github.com/baxterp/Secure.Messenger" }
-                        ]
+                        ButtonLink = new WorkLinkModel { Label = "Code", Url = "https://github.com/baxterp/Secure.Messenger" }
                     },
                     new WorkCardModel
                     {
@@ -133,10 +110,7 @@ namespace Homesite.Razor.Helpers
                         ImageAltText = "Dependency Injection Demo published on Github",
                         Technology = "WPF .NET 4.8",
                         Tags = ["Dependency Injection", "Architecture", "Design Patterns"],
-                        Links =
-                        [
-                            new WorkLinkModel { Label = "Code", Url = "https://github.com/baxterp/Dependency.Injection.Demo" }
-                        ]
+                        ButtonLink = new WorkLinkModel { Label = "Code", Url = "https://github.com/baxterp/Dependency.Injection.Demo" }
                     },
                     new WorkCardModel
                     {
@@ -145,10 +119,7 @@ namespace Homesite.Razor.Helpers
                         ImageAltText = "Winforms Plugins Architecture Demo published on Github",
                         Technology = "WPF .NET 4.8",
                         Tags = ["Plugins", "Architecture", "Winforms"],
-                        Links =
-                        [
-                            new WorkLinkModel { Label = "Code", Url = "https://github.com/baxterp/Winforms.Plugins" }
-                        ]
+                        ButtonLink = new WorkLinkModel { Label = "Code", Url = "https://github.com/baxterp/Winforms.Plugins" }
                     }
                 ]
             };

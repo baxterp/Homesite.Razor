@@ -1,0 +1,49 @@
+@model Homesite.Razor.Models.WorkCardModel
+@{
+    var fieldPrefix = ViewData.TemplateInfo.HtmlFieldPrefix;
+}
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label for="@($"{fieldPrefix}_Title")" class="form-label">Title</label>
+        <input asp-for="Title" id="@($"{fieldPrefix}_Title")" class="form-control" required />
+    </div>
+    <div class="col-md-6">
+        <label for="@($"{fieldPrefix}_ImageUrl")" class="form-label">ImageUrl</label>
+        <input asp-for="ImageUrl" id="@($"{fieldPrefix}_ImageUrl")" class="form-control" />
+    </div>
+    <div class="col-md-6">
+        <label for="@($"{fieldPrefix}_ImageAltText")" class="form-label">ImageAltText</label>
+        <input asp-for="ImageAltText" id="@($"{fieldPrefix}_ImageAltText")" class="form-control" />
+    </div>
+    <div class="col-md-6">
+        <label for="@($"{fieldPrefix}_Technology")" class="form-label">Technology</label>
+        <input asp-for="Technology" id="@($"{fieldPrefix}_Technology")" class="form-control" />
+    </div>
+    <div class="col-12">
+        <label for="@($"{fieldPrefix}_Description")" class="form-label">Description</label>
+        <textarea asp-for="Description" id="@($"{fieldPrefix}_Description")" class="form-control" rows="3"></textarea>
+    </div>
+    <div class="col-12">
+        <label for="@($"{fieldPrefix}_TagsText")" class="form-label">Tags (one per line)</label>
+        <textarea name="EditCardTagsText" id="@($"{fieldPrefix}_TagsText")" class="form-control" rows="3">@string.Join("\n", Model.Tags)</textarea>
+    </div>
+    <div class="col-md-6">
+        <label for="@($"{fieldPrefix}_ButtonLink_Label")" class="form-label">ButtonLink Label</label>
+        <input asp-for="ButtonLink.Label" id="@($"{fieldPrefix}_ButtonLink_Label")" class="form-control" />
+    </div>
+    <div class="col-md-6">
+        <label for="@($"{fieldPrefix}_ButtonLink_Url")" class="form-label">ButtonLink Url</label>
+        <input asp-for="ButtonLink.Url" id="@($"{fieldPrefix}_ButtonLink_Url")" class="form-control" />
+    </div>
+    <div class="col-md-6">
+        <label for="@($"{fieldPrefix}_ApiLink_Label")" class="form-label">ApiLink Label</label>
+        <input asp-for="ApiLink.Label" id="@($"{fieldPrefix}_ApiLink_Label")" class="form-control" />
+    </div>
+    <div class="col-md-6">
+        <label for="@($"{fieldPrefix}_ApiLink_Url")" class="form-label">ApiLink Url</label>
+        <input asp-for="ApiLink.Url" id="@($"{fieldPrefix}_ApiLink_Url")" class="form-control" />
+    </div>
+    <input type="hidden" asp-for="ApiLink.ApiUrl" />
+    <input type="hidden" asp-for="ApiLink.ApiTitle" />
+</div>

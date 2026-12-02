@@ -3,32 +3,6 @@
   "Caption": "A collection of my published work, demos, and contributions to the development community.",
   "WorkCards": [
     {
-      "Title": "OpenAI ChatGPT Integration Demo Site",
-      "ImageUrl": "https://images.unsplash.com/photo-1547082299-de196ea013d6?q=80\u0026w=500\u0026auto=format\u0026fit=crop",
-      "ImageAltText": "OpenAI ChatGPT Integration Demo Site",
-      "Description": "ASP.NET Core application that uses OpenAI\u0027s ChatGPT to perform various useful tasks",
-      "Technology": "ASP.NET Core MVC 8.0",
-      "Tags": [
-        "ASP.NET Core",
-        "OpenAI API",
-        "ChatGPT"
-      ],
-      "Links": [
-        {
-          "Label": "Live Demo",
-          "Url": "https://openai.baxterpearson.co.uk/",
-          "ApiUrl": null,
-          "ApiTitle": null
-        },
-        {
-          "Label": "Code",
-          "Url": "https://github.com/baxterp/OpenAI.ChatGPT.Examples.Web",
-          "ApiUrl": null,
-          "ApiTitle": null
-        }
-      ]
-    },
-    {
       "Title": "Stockfish .NET Chess Demo Site",
       "ImageUrl": "https://images.unsplash.com/photo-1586165368502-1bad197a6461?q=80\u0026w=500\u0026auto=format\u0026fit=crop",
       "ImageAltText": "Stockfish .NET Chess Demo Site",
@@ -39,20 +13,13 @@
         "MVC",
         "Chess Engine"
       ],
-      "Links": [
-        {
-          "Label": "Live Demo",
-          "Url": "https://chess.baxterpearson.co.uk/",
-          "ApiUrl": null,
-          "ApiTitle": null
-        },
-        {
-          "Label": "Code",
-          "Url": "https://github.com/baxterp/Chess.Stockfish.Web",
-          "ApiUrl": null,
-          "ApiTitle": null
-        }
-      ]
+      "ButtonLink": {
+        "Label": "Live Demo",
+        "Url": "https://chess.baxterpearson.co.uk/",
+        "ApiUrl": null,
+        "ApiTitle": null
+      },
+      "ApiLink": null
     },
     {
       "Title": "This web site",
@@ -65,14 +32,13 @@
         "Tailwind CSS",
         "Vite"
       ],
-      "Links": [
-        {
-          "Label": "Code",
-          "Url": "https://github.com/baxterp/ReactHomesite",
-          "ApiUrl": null,
-          "ApiTitle": null
-        }
-      ]
+      "ButtonLink": {
+        "Label": "Code",
+        "Url": "https://github.com/baxterp/ReactHomesite",
+        "ApiUrl": null,
+        "ApiTitle": null
+      },
+      "ApiLink": null
     },
     {
       "Title": "Public F1 News API published on RapidAPI.com",
@@ -85,20 +51,18 @@
         "F1",
         "News"
       ],
-      "Links": [
-        {
-          "Label": "Results",
-          "Url": "https://rssapi.baxterpearson.co.uk/api/cachednews/f1news/0/0",
-          "ApiUrl": "https://rssapi.baxterpearson.co.uk/api/cachednews/f1news/0/0",
-          "ApiTitle": "Public F1 News API published on RapidAPI.com - API Results"
-        },
-        {
-          "Label": "Code",
-          "Url": "https://github.com/baxterp/API.NewsFeed",
-          "ApiUrl": null,
-          "ApiTitle": null
-        }
-      ]
+      "ButtonLink": {
+        "Label": "Code",
+        "Url": "https://github.com/baxterp/API.NewsFeed",
+        "ApiUrl": null,
+        "ApiTitle": null
+      },
+      "ApiLink": {
+        "Label": "Results",
+        "Url": "https://rssapi.baxterpearson.co.uk/api/cachednews/f1news/0/0",
+        "ApiUrl": "https://rssapi.baxterpearson.co.uk/api/cachednews/f1news/0/0",
+        "ApiTitle": "Public F1 News API published on RapidAPI.com - API Results"
+      }
     },
     {
       "Title": "Public MotoGP News API published on RapidAPI.com",
@@ -111,20 +75,18 @@
         "MotoGP",
         "News"
       ],
-      "Links": [
-        {
-          "Label": "Results",
-          "Url": "https://rssapi.baxterpearson.co.uk/api/cachednews/motogpnews/0/0",
-          "ApiUrl": "https://rssapi.baxterpearson.co.uk/api/cachednews/motogpnews/0/0",
-          "ApiTitle": "Public MotoGP News API published on RapidAPI.com - API Results"
-        },
-        {
-          "Label": "Code",
-          "Url": "https://github.com/baxterp/API.NewsFeed",
-          "ApiUrl": null,
-          "ApiTitle": null
-        }
-      ]
+      "ButtonLink": {
+        "Label": "Code",
+        "Url": "https://github.com/baxterp/API.NewsFeed",
+        "ApiUrl": null,
+        "ApiTitle": null
+      },
+      "ApiLink": {
+        "Label": "Results",
+        "Url": "https://rssapi.baxterpearson.co.uk/api/cachednews/motogpnews/0/0",
+        "ApiUrl": "https://rssapi.baxterpearson.co.uk/api/cachednews/motogpnews/0/0",
+        "ApiTitle": "Public MotoGP News API published on RapidAPI.com - API Results"
+      }
     },
     {
       "Title": "Public Cryptocurrency News API published on RapidAPI.com",
@@ -137,20 +99,18 @@
         "Cryptocurrency",
         "News"
       ],
-      "Links": [
-        {
-          "Label": "Results",
-          "Url": "https://rssapi.baxterpearson.co.uk/api/cachednews/cryptonews/0/0",
-          "ApiUrl": "https://rssapi.baxterpearson.co.uk/api/cachednews/cryptonews/0/0",
-          "ApiTitle": "Public Cryptocurrency News API published on RapidAPI.com - API Results"
-        },
-        {
-          "Label": "Code",
-          "Url": "https://github.com/baxterp/API.NewsFeed",
-          "ApiUrl": null,
-          "ApiTitle": null
-        }
-      ]
+      "ButtonLink": {
+        "Label": "Code",
+        "Url": "https://github.com/baxterp/API.NewsFeed",
+        "ApiUrl": null,
+        "ApiTitle": null
+      },
+      "ApiLink": {
+        "Label": "Results",
+        "Url": "https://rssapi.baxterpearson.co.uk/api/cachednews/cryptonews/0/0",
+        "ApiUrl": "https://rssapi.baxterpearson.co.uk/api/cachednews/cryptonews/0/0",
+        "ApiTitle": "Public Cryptocurrency News API published on RapidAPI.com - API Results"
+      }
     },
     {
       "Title": "Secure Messenger published on Github",
@@ -163,14 +123,13 @@
         "Messaging",
         "Encryption"
       ],
-      "Links": [
-        {
-          "Label": "Code",
-          "Url": "https://github.com/baxterp/Secure.Messenger",
-          "ApiUrl": null,
-          "ApiTitle": null
-        }
-      ]
+      "ButtonLink": {
+        "Label": "Code",
+        "Url": "https://github.com/baxterp/Secure.Messenger",
+        "ApiUrl": null,
+        "ApiTitle": null
+      },
+      "ApiLink": null
     },
     {
       "Title": "Dependency Injection Demo published on Github",
@@ -183,14 +142,13 @@
         "Architecture",
         "Design Patterns"
       ],
-      "Links": [
-        {
-          "Label": "Code",
-          "Url": "https://github.com/baxterp/Dependency.Injection.Demo",
-          "ApiUrl": null,
-          "ApiTitle": null
-        }
-      ]
+      "ButtonLink": {
+        "Label": "Code",
+        "Url": "https://github.com/baxterp/Dependency.Injection.Demo",
+        "ApiUrl": null,
+        "ApiTitle": null
+      },
+      "ApiLink": null
     },
     {
       "Title": "Winforms Plugins Architecture Demo published on Github",
@@ -203,14 +161,13 @@
         "Architecture",
         "Winforms"
       ],
-      "Links": [
-        {
-          "Label": "Code",
-          "Url": "https://github.com/baxterp/Winforms.Plugins",
-          "ApiUrl": null,
-          "ApiTitle": null
-        }
-      ]
+      "ButtonLink": {
+        "Label": "Code",
+        "Url": "https://github.com/baxterp/Winforms.Plugins",
+        "ApiUrl": null,
+        "ApiTitle": null
+      },
+      "ApiLink": null
     }
   ]
 }

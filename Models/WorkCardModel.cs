@@ -8,7 +8,8 @@ namespace Homesite.Razor.Models
         public string? Description { get; set; }
         public string? Technology { get; set; }
         public List<string> Tags { get; set; } = [];
-        public List<WorkLinkModel> Links { get; set; } = [];
+        public WorkLinkModel ButtonLink { get; set; } = new();
+        public WorkLinkModel? ApiLink { get; set; }
     }
 
     public class WorkLinkModel
