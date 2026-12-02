@@ -142,6 +142,24 @@
 @section Scripts {
     <script>
         const updateWorkCardModal = document.getElementById("updateWorkCardModal");
+        const addWorkCardModal = document.getElementById("addWorkCardModal");
+
+        addWorkCardModal.addEventListener("show.bs.modal", event => {
+            if (!event.relatedTarget) {
+                return;
+            }
+
+            const form = addWorkCardModal.querySelector("form");
+            form.reset();
+            form.querySelectorAll("[name^='EditCard']").forEach(field => {
+                field.value = "";
+                if (field.type === "hidden") {
+                    field.dispatchEvent(new Event("change", { bubbles: true }));
+                }
+            });
+            form.querySelector('[name="EditCardTagsText"]').value = "";
+        });
+
         updateWorkCardModal.addEventListener("show.bs.modal", event => {
             const button = event.relatedTarget;
             if (!button) {
@@ -163,7 +181,11 @@
 
             document.getElementById("EditIndex").value = button.dataset.index;
             for (const [fieldId, dataKey] of Object.entries(fields)) {
-                updateWorkCardModal.querySelector(`[name="${fieldId}"]`).value = button.dataset[dataKey] || "";
+                const field = updateWorkCardModal.querySelector(`[name="${fieldId}"]`);
+                field.value = button.dataset[dataKey] || "";
+                if (fieldId === "EditCard.ImageUrl") {
+                    field.dispatchEvent(new Event("change", { bubbles: true }));
+                }
             }
             updateWorkCardModal.querySelector('[name="EditCardTagsText"]').value = button.dataset.tags || "";
         });

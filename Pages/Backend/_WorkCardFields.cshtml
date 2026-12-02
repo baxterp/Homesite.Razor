@@ -9,8 +9,14 @@
         <input asp-for="Title" id="@($"{fieldPrefix}_Title")" class="form-control" required />
     </div>
     <div class="col-md-6">
-        <label for="@($"{fieldPrefix}_ImageUrl")" class="form-label">ImageUrl</label>
-        <input asp-for="ImageUrl" id="@($"{fieldPrefix}_ImageUrl")" class="form-control" />
+        <label for="@($"{fieldPrefix}_ImageUrl")" class="form-label">Image</label>
+        <input asp-for="ImageUrl" id="@($"{fieldPrefix}_ImageUrl")" type="hidden" />
+        @await Component.InvokeAsync("ImageSelector", new
+        {
+            fieldName = $"{fieldPrefix}.ImageUrl",
+            fieldId = $"{fieldPrefix}_ImageUrl",
+            currentValue = Model.ImageUrl
+        })
     </div>
     <div class="col-md-6">
         <label for="@($"{fieldPrefix}_ImageAltText")" class="form-label">ImageAltText</label>

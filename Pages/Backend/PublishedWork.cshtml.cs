@@ -71,6 +71,8 @@ namespace Homesite.Razor.Pages.Backend
                 return Page();
             }
 
+            EditCard = new WorkCardModel { ApiLink = new WorkLinkModel() };
+            EditCardTagsText = string.Empty;
             StatusMessage = "Work card added.";
             return Page();
         }
