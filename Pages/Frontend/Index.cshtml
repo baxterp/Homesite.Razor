@@ -226,203 +226,70 @@
 <section id="published-work" class="full-height-section section-work">
     <div class="container">
         <div class="section-header">
-            <h2>Published Work and Demos</h2>
-            <p class="section-subtitle">A collection of my published work, demos, and contributions to the development community.</p>
+            <h2>@Model.PublishedWork.Title</h2>
+            <p class="section-subtitle">@Model.PublishedWork.Caption</p>
         </div>
 
         <div class="work-grid" id="work-grid">
+            @foreach (var card in Model.PublishedWork.WorkCards)
+            {
             <div class="work-card">
                 <div class="work-image">
-                    <img src="https://images.unsplash.com/photo-1547082299-de196ea013d6?q=80&w=500&auto=format&fit=crop" alt="OpenAI ChatGPT Integration Demo Site" loading="lazy" />
+                    <img src="@card.ImageUrl" alt="@card.ImageAltText" loading="lazy" />
                 </div>
                 <div class="work-body">
-                    <h3>OpenAI ChatGPT Integration Demo Site</h3>
-                    <p class="work-description">ASP.NET Core application that uses OpenAI's ChatGPT to perform various useful tasks</p>
-                    <div class="work-tech">ASP.NET Core MVC 8.0</div>
+                    <h3>@card.Title</h3>
+                    @if (!string.IsNullOrWhiteSpace(card.Description))
+                    {
+                        <p class="work-description">@card.Description</p>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(card.Technology))
+                    {
+                        <div class="work-tech">@card.Technology</div>
+                    }
                     <div class="work-tags">
-                        <span>ASP.NET Core</span><span>OpenAI API</span><span>ChatGPT</span>
+                        @foreach (var tag in card.Tags)
+                        {
+                            <span>@tag</span>
+                        }
                     </div>
                     <div class="work-links">
-                        <a href="https://openai.baxterpearson.co.uk/" target="_blank" rel="noopener noreferrer" class="work-link">
-                            <span class="work-icon work-icon-external" aria-hidden="true"></span>
-                            Live Demo
-                        </a>
-                        <a href="https://github.com/baxterp/OpenAI.ChatGPT.Examples.Web" target="_blank" rel="noopener noreferrer" class="work-link">
-                            <span class="work-icon work-icon-github" aria-hidden="true"><span></span></span>
-                            Code
-                        </a>
+                        @foreach (var link in card.Links)
+                        {
+                            @if (!string.IsNullOrWhiteSpace(link.ApiUrl))
+                            {
+                            <a href="@link.Url" target="_blank" rel="noopener noreferrer" class="work-link" data-api-url="@link.ApiUrl" data-api-title="@link.ApiTitle">
+                                @if (link.Label is "Live Demo" or "Results")
+                                {
+                                    <span class="work-icon work-icon-external" aria-hidden="true"></span>
+                                }
+                                else
+                                {
+                                    <span class="work-icon work-icon-github" aria-hidden="true"><span></span></span>
+                                }
+                                @link.Label
+                            </a>
+                            }
+                            else
+                            {
+                            <a href="@link.Url" target="_blank" rel="noopener noreferrer" class="work-link">
+                                @if (link.Label is "Live Demo" or "Results")
+                                {
+                                    <span class="work-icon work-icon-external" aria-hidden="true"></span>
+                                }
+                                else
+                                {
+                                    <span class="work-icon work-icon-github" aria-hidden="true"><span></span></span>
+                                }
+                                @link.Label
+                            </a>
+                                    
+                            }
+                        }
                     </div>
                 </div>
             </div>
-
-            <div class="work-card">
-                <div class="work-image">
-                    <img src="https://images.unsplash.com/photo-1586165368502-1bad197a6461?q=80&w=500&auto=format&fit=crop" alt="Stockfish .NET Chess Demo Site" loading="lazy" />
-                </div>
-                <div class="work-body">
-                    <h3>Stockfish .NET Chess Demo Site</h3>
-                    <p class="work-description">ASP.NET Core MVC 8.0 site which uses the Stockfish 19 chess engine to play chess games against an opponent. It's fully featured, including move validation, game history, AI opponent difficulty levels, dark mode, game analysis, and multiple chessboard designs.</p>
-                    <div class="work-tech">ASP.NET Core MVC 8.0</div>
-                    <div class="work-tags">
-                        <span>ASP.NET Core</span><span>MVC</span><span>Chess Engine</span>
-                    </div>
-                    <div class="work-links">
-                        <a href="https://chess.baxterpearson.co.uk/" target="_blank" rel="noopener noreferrer" class="work-link">
-                            <span class="work-icon work-icon-external" aria-hidden="true"></span>
-                            Live Demo
-                        </a>
-                        <a href="https://github.com/baxterp/Chess.Stockfish.Web" target="_blank" rel="noopener noreferrer" class="work-link">
-                            <span class="work-icon work-icon-github" aria-hidden="true"><span></span></span>
-                            Code
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="work-card">
-                <div class="work-image">
-                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=500&auto=format&fit=crop" alt="This web site" loading="lazy" />
-                </div>
-                <div class="work-body">
-                    <h3>This web site</h3>
-                    <p class="work-description">This website built by me using React JS, and Tailwind CSS with smooth animations and section transitions</p>
-                    <div class="work-tags">
-                        <span>React</span><span>Tailwind CSS</span><span>Vite</span>
-                    </div>
-                    <div class="work-links">
-                        <a href="https://github.com/baxterp/ReactHomesite" target="_blank" rel="noopener noreferrer" class="work-link">
-                            <span class="work-icon work-icon-github" aria-hidden="true"><span></span></span>
-                            Code
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="work-card">
-                <div class="work-image">
-                    <img src="https://images.unsplash.com/photo-1614200179396-2bdb77ebf81b?q=80&w=500&auto=format&fit=crop" alt="Public F1 News API published on RapidAPI.com" loading="lazy" />
-                </div>
-                <div class="work-body">
-                    <h3>Public F1 News API published on RapidAPI.com</h3>
-                    <div class="work-tech">ASP.NET Core 8.0 WebAPI</div>
-                    <div class="work-tags">
-                        <span>API</span><span>F1</span><span>News</span>
-                    </div>
-                    <div class="work-links">
-                        <a href="https://rssapi.baxterpearson.co.uk/api/cachednews/f1news/0/0" target="_blank" rel="noopener noreferrer" class="work-link" data-api-url="https://rssapi.baxterpearson.co.uk/api/cachednews/f1news/0/0" data-api-title="Public F1 News API published on RapidAPI.com - API Results">
-                            <span class="work-icon work-icon-external" aria-hidden="true"></span>
-                            Results
-                        </a>
-                        <a href="https://github.com/baxterp/API.NewsFeed" target="_blank" rel="noopener noreferrer" class="work-link">
-                            <span class="work-icon work-icon-github" aria-hidden="true"><span></span></span>
-                            Code
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="work-card">
-                <div class="work-image">
-                    <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?q=80&w=500&auto=format&fit=crop" alt="Public MotoGP News API published on RapidAPI.com" loading="lazy" />
-                </div>
-                <div class="work-body">
-                    <h3>Public MotoGP News API published on RapidAPI.com</h3>
-                    <div class="work-tech">ASP.NET Core 8.0 WebAPI</div>
-                    <div class="work-tags">
-                        <span>API</span><span>MotoGP</span><span>News</span>
-                    </div>
-                    <div class="work-links">
-                        <a href="https://rssapi.baxterpearson.co.uk/api/cachednews/motogpnews/0/0" target="_blank" rel="noopener noreferrer" class="work-link" data-api-url="https://rssapi.baxterpearson.co.uk/api/cachednews/motogpnews/0/0" data-api-title="Public MotoGP News API published on RapidAPI.com - API Results">
-                            <span class="work-icon work-icon-external" aria-hidden="true"></span>
-                            Results
-                        </a>
-                        <a href="https://github.com/baxterp/API.NewsFeed" target="_blank" rel="noopener noreferrer" class="work-link">
-                            <span class="work-icon work-icon-github" aria-hidden="true"><span></span></span>
-                            Code
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="work-card">
-                <div class="work-image">
-                    <img src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?q=80&w=500&auto=format&fit=crop" alt="Public Cryptocurrency News API published on RapidAPI.com" loading="lazy" />
-                </div>
-                <div class="work-body">
-                    <h3>Public Cryptocurrency News API published on RapidAPI.com</h3>
-                    <div class="work-tech">ASP.NET Core 8.0 WebAPI</div>
-                    <div class="work-tags">
-                        <span>API</span><span>Cryptocurrency</span><span>News</span>
-                    </div>
-                    <div class="work-links">
-                        <a href="https://rssapi.baxterpearson.co.uk/api/cachednews/cryptonews/0/0" target="_blank" rel="noopener noreferrer" class="work-link" data-api-url="https://rssapi.baxterpearson.co.uk/api/cachednews/cryptonews/0/0" data-api-title="Public Cryptocurrency News API published on RapidAPI.com - API Results">
-                            <span class="work-icon work-icon-external" aria-hidden="true"></span>
-                            Results
-                        </a>
-                        <a href="https://github.com/baxterp/API.NewsFeed" target="_blank" rel="noopener noreferrer" class="work-link">
-                            <span class="work-icon work-icon-github" aria-hidden="true"><span></span></span>
-                            Code
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="work-card">
-                <div class="work-image">
-                    <img src="https://images.unsplash.com/photo-1611746869696-d09bce200020?q=80&w=500&auto=format&fit=crop" alt="Secure Messenger published on Github" loading="lazy" />
-                </div>
-                <div class="work-body">
-                    <h3>Secure Messenger published on Github</h3>
-                    <div class="work-tech">WPF .NET 4.8</div>
-                    <div class="work-tags">
-                        <span>Security</span><span>Messaging</span><span>Encryption</span>
-                    </div>
-                    <div class="work-links">
-                        <a href="https://github.com/baxterp/Secure.Messenger" target="_blank" rel="noopener noreferrer" class="work-link">
-                            <span class="work-icon work-icon-github" aria-hidden="true"><span></span></span>
-                            Code
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="work-card">
-                <div class="work-image">
-                    <img src="https://images.unsplash.com/photo-1537432376769-00f5c2f4c8d2?q=80&w=500&auto=format&fit=crop" alt="Dependency Injection Demo published on Github" loading="lazy" />
-                </div>
-                <div class="work-body">
-                    <h3>Dependency Injection Demo published on Github</h3>
-                    <div class="work-tech">WPF .NET 4.8</div>
-                    <div class="work-tags">
-                        <span>Dependency Injection</span><span>Architecture</span><span>Design Patterns</span>
-                    </div>
-                    <div class="work-links">
-                        <a href="https://github.com/baxterp/Dependency.Injection.Demo" target="_blank" rel="noopener noreferrer" class="work-link">
-                            <span class="work-icon work-icon-github" aria-hidden="true"><span></span></span>
-                            Code
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="work-card">
-                <div class="work-image">
-                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=500&auto=format&fit=crop" alt="Winforms Plugins Architecture Demo published on Github" loading="lazy" />
-                </div>
-                <div class="work-body">
-                    <h3>Winforms Plugins Architecture Demo published on Github</h3>
-                    <div class="work-tech">WPF .NET 4.8</div>
-                    <div class="work-tags">
-                        <span>Plugins</span><span>Architecture</span><span>Winforms</span>
-                    </div>
-                    <div class="work-links">
-                        <a href="https://github.com/baxterp/Winforms.Plugins" target="_blank" rel="noopener noreferrer" class="work-link">
-                            <span class="work-icon work-icon-github" aria-hidden="true"><span></span></span>
-                            Code
-                        </a>
-                    </div>
-                </div>
-            </div>
+            }
         </div>
     </div>
 </section>

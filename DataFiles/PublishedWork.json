@@ -1,0 +1,216 @@
+{
+  "Title": "Published Work and Demos",
+  "Caption": "A collection of my published work, demos, and contributions to the development community.",
+  "WorkCards": [
+    {
+      "Title": "OpenAI ChatGPT Integration Demo Site",
+      "ImageUrl": "https://images.unsplash.com/photo-1547082299-de196ea013d6?q=80\u0026w=500\u0026auto=format\u0026fit=crop",
+      "ImageAltText": "OpenAI ChatGPT Integration Demo Site",
+      "Description": "ASP.NET Core application that uses OpenAI\u0027s ChatGPT to perform various useful tasks",
+      "Technology": "ASP.NET Core MVC 8.0",
+      "Tags": [
+        "ASP.NET Core",
+        "OpenAI API",
+        "ChatGPT"
+      ],
+      "Links": [
+        {
+          "Label": "Live Demo",
+          "Url": "https://openai.baxterpearson.co.uk/",
+          "ApiUrl": null,
+          "ApiTitle": null
+        },
+        {
+          "Label": "Code",
+          "Url": "https://github.com/baxterp/OpenAI.ChatGPT.Examples.Web",
+          "ApiUrl": null,
+          "ApiTitle": null
+        }
+      ]
+    },
+    {
+      "Title": "Stockfish .NET Chess Demo Site",
+      "ImageUrl": "https://images.unsplash.com/photo-1586165368502-1bad197a6461?q=80\u0026w=500\u0026auto=format\u0026fit=crop",
+      "ImageAltText": "Stockfish .NET Chess Demo Site",
+      "Description": "ASP.NET Core MVC 8.0 site which uses the Stockfish 19 chess engine to play chess games against an opponent. It\u0027s fully featured, including move validation, game history, AI opponent difficulty levels, dark mode, game analysis, and multiple chessboard designs.",
+      "Technology": "ASP.NET Core MVC 8.0",
+      "Tags": [
+        "ASP.NET Core",
+        "MVC",
+        "Chess Engine"
+      ],
+      "Links": [
+        {
+          "Label": "Live Demo",
+          "Url": "https://chess.baxterpearson.co.uk/",
+          "ApiUrl": null,
+          "ApiTitle": null
+        },
+        {
+          "Label": "Code",
+          "Url": "https://github.com/baxterp/Chess.Stockfish.Web",
+          "ApiUrl": null,
+          "ApiTitle": null
+        }
+      ]
+    },
+    {
+      "Title": "This web site",
+      "ImageUrl": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80\u0026w=500\u0026auto=format\u0026fit=crop",
+      "ImageAltText": "This web site",
+      "Description": "This website built by me using React JS, and Tailwind CSS with smooth animations and section transitions",
+      "Technology": null,
+      "Tags": [
+        "React",
+        "Tailwind CSS",
+        "Vite"
+      ],
+      "Links": [
+        {
+          "Label": "Code",
+          "Url": "https://github.com/baxterp/ReactHomesite",
+          "ApiUrl": null,
+          "ApiTitle": null
+        }
+      ]
+    },
+    {
+      "Title": "Public F1 News API published on RapidAPI.com",
+      "ImageUrl": "https://images.unsplash.com/photo-1614200179396-2bdb77ebf81b?q=80\u0026w=500\u0026auto=format\u0026fit=crop",
+      "ImageAltText": "Public F1 News API published on RapidAPI.com",
+      "Description": null,
+      "Technology": "ASP.NET Core 8.0 WebAPI",
+      "Tags": [
+        "API",
+        "F1",
+        "News"
+      ],
+      "Links": [
+        {
+          "Label": "Results",
+          "Url": "https://rssapi.baxterpearson.co.uk/api/cachednews/f1news/0/0",
+          "ApiUrl": "https://rssapi.baxterpearson.co.uk/api/cachednews/f1news/0/0",
+          "ApiTitle": "Public F1 News API published on RapidAPI.com - API Results"
+        },
+        {
+          "Label": "Code",
+          "Url": "https://github.com/baxterp/API.NewsFeed",
+          "ApiUrl": null,
+          "ApiTitle": null
+        }
+      ]
+    },
+    {
+      "Title": "Public MotoGP News API published on RapidAPI.com",
+      "ImageUrl": "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?q=80\u0026w=500\u0026auto=format\u0026fit=crop",
+      "ImageAltText": "Public MotoGP News API published on RapidAPI.com",
+      "Description": null,
+      "Technology": "ASP.NET Core 8.0 WebAPI",
+      "Tags": [
+        "API",
+        "MotoGP",
+        "News"
+      ],
+      "Links": [
+        {
+          "Label": "Results",
+          "Url": "https://rssapi.baxterpearson.co.uk/api/cachednews/motogpnews/0/0",
+          "ApiUrl": "https://rssapi.baxterpearson.co.uk/api/cachednews/motogpnews/0/0",
+          "ApiTitle": "Public MotoGP News API published on RapidAPI.com - API Results"
+        },
+        {
+          "Label": "Code",
+          "Url": "https://github.com/baxterp/API.NewsFeed",
+          "ApiUrl": null,
+          "ApiTitle": null
+        }
+      ]
+    },
+    {
+      "Title": "Public Cryptocurrency News API published on RapidAPI.com",
+      "ImageUrl": "https://images.unsplash.com/photo-1621761191319-c6fb62004040?q=80\u0026w=500\u0026auto=format\u0026fit=crop",
+      "ImageAltText": "Public Cryptocurrency News API published on RapidAPI.com",
+      "Description": null,
+      "Technology": "ASP.NET Core 8.0 WebAPI",
+      "Tags": [
+        "API",
+        "Cryptocurrency",
+        "News"
+      ],
+      "Links": [
+        {
+          "Label": "Results",
+          "Url": "https://rssapi.baxterpearson.co.uk/api/cachednews/cryptonews/0/0",
+          "ApiUrl": "https://rssapi.baxterpearson.co.uk/api/cachednews/cryptonews/0/0",
+          "ApiTitle": "Public Cryptocurrency News API published on RapidAPI.com - API Results"
+        },
+        {
+          "Label": "Code",
+          "Url": "https://github.com/baxterp/API.NewsFeed",
+          "ApiUrl": null,
+          "ApiTitle": null
+        }
+      ]
+    },
+    {
+      "Title": "Secure Messenger published on Github",
+      "ImageUrl": "https://images.unsplash.com/photo-1611746869696-d09bce200020?q=80\u0026w=500\u0026auto=format\u0026fit=crop",
+      "ImageAltText": "Secure Messenger published on Github",
+      "Description": null,
+      "Technology": "WPF .NET 4.8",
+      "Tags": [
+        "Security",
+        "Messaging",
+        "Encryption"
+      ],
+      "Links": [
+        {
+          "Label": "Code",
+          "Url": "https://github.com/baxterp/Secure.Messenger",
+          "ApiUrl": null,
+          "ApiTitle": null
+        }
+      ]
+    },
+    {
+      "Title": "Dependency Injection Demo published on Github",
+      "ImageUrl": "https://images.unsplash.com/photo-1537432376769-00f5c2f4c8d2?q=80\u0026w=500\u0026auto=format\u0026fit=crop",
+      "ImageAltText": "Dependency Injection Demo published on Github",
+      "Description": null,
+      "Technology": "WPF .NET 4.8",
+      "Tags": [
+        "Dependency Injection",
+        "Architecture",
+        "Design Patterns"
+      ],
+      "Links": [
+        {
+          "Label": "Code",
+          "Url": "https://github.com/baxterp/Dependency.Injection.Demo",
+          "ApiUrl": null,
+          "ApiTitle": null
+        }
+      ]
+    },
+    {
+      "Title": "Winforms Plugins Architecture Demo published on Github",
+      "ImageUrl": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80\u0026w=500\u0026auto=format\u0026fit=crop",
+      "ImageAltText": "Winforms Plugins Architecture Demo published on Github",
+      "Description": null,
+      "Technology": "WPF .NET 4.8",
+      "Tags": [
+        "Plugins",
+        "Architecture",
+        "Winforms"
+      ],
+      "Links": [
+        {
+          "Label": "Code",
+          "Url": "https://github.com/baxterp/Winforms.Plugins",
+          "ApiUrl": null,
+          "ApiTitle": null
+        }
+      ]
+    }
+  ]
+}

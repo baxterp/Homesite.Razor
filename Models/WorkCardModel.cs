@@ -1,7 +1,5 @@
 namespace Homesite.Razor.Models
 {
-    public string Title { get; set; } = string.Empty;
-    public string Caption { get; set; } = string.Empty;
     public class WorkCardModel
     {
         public string Title { get; set; } = string.Empty;
