@@ -285,6 +285,83 @@ body.admin-theme > .container {
     border-color: var(--admin-border);
 }
 
+.service-icon-picker {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.service-icon-picker .form-control {
+    flex: 1;
+}
+
+.service-icon-picker-preview {
+    min-width: 2rem;
+    color: var(--admin-accent);
+    font-size: 2rem;
+    text-align: center;
+}
+
+.service-icon-picker {
+    flex-wrap: wrap;
+}
+
+.service-icon-picker-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.5rem;
+    width: 100%;
+    max-height: 240px;
+    padding: 0.5rem;
+    overflow-y: auto;
+    border: 1px solid var(--admin-border);
+    border-radius: 0.5rem;
+    background: var(--admin-bg);
+}
+
+.service-icon-option {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 0.4rem;
+    background: var(--admin-surface-raised);
+    color: var(--admin-text);
+    text-align: left;
+}
+
+.service-icon-option .material-symbols-outlined {
+    color: var(--admin-accent);
+    font-size: 1.5rem;
+}
+
+.service-icon-option span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.service-icon-option:hover,
+.service-icon-option:focus-visible,
+.service-icon-option[aria-selected="true"] {
+    border-color: var(--admin-accent);
+    outline: none;
+}
+
+.service-icon-picker-empty {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0.5rem;
+    color: var(--admin-muted);
+}
+
+.services-table-icon {
+    color: var(--admin-accent);
+    font-size: 1.75rem;
+}
+
 .admin-theme .admin-modal-content {
     border: 1px solid var(--admin-border);
     background-color: var(--admin-surface);

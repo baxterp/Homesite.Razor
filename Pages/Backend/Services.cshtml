@@ -40,7 +40,7 @@
                         <tr>
                             <th scope="col">Title</th>
                             <th scope="col">Caption</th>
-                            <th scope="col">Icon Name</th>
+                            <th scope="col">Icon</th>
                             <th scope="col">Actions</th>
                         </tr>
                     </thead>
@@ -51,7 +51,7 @@
                             <tr>
                                 <td>@item.Title</td>
                                 <td>@item.Caption</td>
-                                <td>@item.IconName</td>
+                                <td><span class="material-symbols-outlined services-table-icon" aria-label="@item.IconName">@item.IconName</span></td>
                                 <td>
                                     <div class="d-flex gap-2">
                                         <button type="button" class="btn btn-sm btn-outline-primary"
@@ -133,7 +133,9 @@
             updateServiceModal.querySelector('[name="EditIndex"]').value = button.dataset.index;
             updateServiceModal.querySelector('[name="EditItem.Title"]').value = button.dataset.title || "";
             updateServiceModal.querySelector('[name="EditItem.Caption"]').value = button.dataset.caption || "";
-            updateServiceModal.querySelector('[name="EditItem.IconName"]').value = button.dataset.iconName || "";
+            const iconInput = updateServiceModal.querySelector('[name="EditItem.IconName"]');
+            iconInput.value = button.dataset.iconName || "";
+            iconInput.dispatchEvent(new Event("input", { bubbles: true }));
         });
 
         @if (Model.ModalToShow is not null)

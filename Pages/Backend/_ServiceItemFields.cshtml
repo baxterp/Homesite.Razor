@@ -13,7 +13,64 @@
         <textarea asp-for="Caption" id="@($"{fieldPrefix}_Caption")" class="form-control" rows="3" required></textarea>
     </div>
     <div class="col-12">
-        <label for="@($"{fieldPrefix}_IconName")" class="form-label">Icon Name</label>
-        <input asp-for="IconName" id="@($"{fieldPrefix}_IconName")" class="form-control" />
+        <label for="@($"{fieldPrefix}_IconName")" class="form-label">Icon</label>
+        <div class="service-icon-picker" data-service-icon-picker>
+            <input asp-for="IconName" id="@($"{fieldPrefix}_IconName")" class="form-control" autocomplete="off" placeholder="Search icons by name" />
+            <div class="service-icon-picker-results" data-service-icon-results role="listbox" aria-label="Available icons"></div>
+        </div>
     </div>
 </div>
+
+<script>
+    (() => {
+        const picker = document.currentScript.previousElementSibling.querySelector("[data-service-icon-picker]");
+        const input = picker.querySelector("input");
+        const results = picker.querySelector("[data-service-icon-results]");
+        const iconNames = [
+            "web", "code", "account_tree", "database", "table_chart", "desktop_windows",
+            "design_services", "cloud", "settings", "terminal", "devices", "smartphone",
+            "storage", "security", "api", "build", "computer", "language", "public",
+            "phone_iphone", "support_agent", "analytics", "data_object", "deployed_code",
+            "developer_mode", "dns", "hub", "integration_instructions", "memory", "monitor",
+            "router", "view_quilt", "work", "engineering", "bug_report", "webhook",
+            "speed", "rocket_launch", "psychology", "school", "shopping_cart", "payments",
+            "lock", "verified_user", "cloud_sync", "construction", "draw", "palette",
+            "image", "movie", "music_note", "search", "star", "home", "menu", "close"
+        ];
+
+        const renderOptions = () => {
+            const query = input.value.trim().toLowerCase();
+            const matches = iconNames.filter(name => name.includes(query)).slice(0, 60);
+            results.replaceChildren();
+            for (const name of matches) {
+                const option = document.createElement("button");
+                option.type = "button";
+                option.className = "service-icon-option";
+                option.setAttribute("role", "option");
+                option.setAttribute("aria-selected", name === input.value ? "true" : "false");
+                const glyph = document.createElement("span");
+                glyph.className = "material-symbols-outlined";
+                glyph.setAttribute("aria-hidden", "true");
+                glyph.textContent = name;
+                const label = document.createElement("span");
+                label.textContent = name;
+                option.append(glyph, label);
+                option.addEventListener("click", () => {
+                    input.value = name;
+                    input.dispatchEvent(new Event("input", { bubbles: true }));
+                });
+                results.append(option);
+            }
+
+            if (matches.length === 0) {
+                const emptyMessage = document.createElement("p");
+                emptyMessage.className = "service-icon-picker-empty";
+                emptyMessage.textContent = "No matching icons. Try another name.";
+                results.append(emptyMessage);
+            }
+        };
+
+        input.addEventListener("input", renderOptions);
+        renderOptions();
+    })();
+</script>
