@@ -16,6 +16,7 @@ namespace Homesite.Razor.Models
             CustomCMS = CMSHelper.GetCMSData(_environment.ContentRootPath);
             PublishedWork = PublishedWorkModelHelper.GetPublishedWorkData(_environment.ContentRootPath);
             NewsWidgets = NewsWidgetsHelper.GetNewsWidgetsData(_environment.ContentRootPath);
+            Testimonials = TestimonialsHelper.GetTestimonialsData(_environment.ContentRootPath);
         }
 
         public HeroModel Hero { get; set; }
@@ -24,6 +25,7 @@ namespace Homesite.Razor.Models
         public CMSModel CustomCMS { get; set; }
         public PublishedWorkModel PublishedWork { get; set; }
         public NewsWidgetsModel NewsWidgets { get; set; }
+        public TestimonialsModel Testimonials { get; set; }
         public ChatAssistantModel ChatAssistant { get; set; }
     }
 }

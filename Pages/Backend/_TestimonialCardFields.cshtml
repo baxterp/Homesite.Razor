@@ -1,0 +1,13 @@
+@model Homesite.Razor.Models.TestimonialCardModel
+<div class="mb-3">
+    <label asp-for="Name" class="form-label">Name</label>
+    <input asp-for="Name" class="form-control" required />
+</div>
+<div class="mb-3">
+    <label asp-for="JobTitle" class="form-label">Job Title</label>
+    <input asp-for="JobTitle" class="form-control" required />
+</div>
+<div class="mb-3">
+    <label asp-for="Testimonial" class="form-label">Testimonial</label>
+    <textarea asp-for="Testimonial" class="form-control" rows="5" required></textarea>
+</div>
