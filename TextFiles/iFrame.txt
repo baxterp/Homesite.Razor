@@ -1,0 +1,7 @@
+﻿<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d38792.12782591447!2d-1.5049728371582074!3d52.39729499999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4870b151701d47c1%3A0x9dc2f08126d0a8ee!2sCoventry%20CV3%2C%20UK!5e0!3m2!1sen!2sus!4v1716835200000!5m2!1sen!2sus&map_id=8f879a0ea603ec0&night_mode=true"
+                        width="100%"
+                        height="100%"
+                        style="border: 0"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="CV3, Coventry, UK Map"></iframe>

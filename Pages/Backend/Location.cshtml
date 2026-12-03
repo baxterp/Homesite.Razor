@@ -1,0 +1,42 @@
+﻿@page "/Backend/Location"
+@model Homesite.Razor.Pages.Backend.LocationModel
+@{
+    Layout = "_Layout";
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+{
+    <div class="alert admin-notification admin-notification-success admin-editor-notification" role="status">@Model.StatusMessage</div>
+}
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <div class="alert admin-notification admin-notification-error admin-editor-notification" role="alert">@Model.ErrorMessage</div>
+}
+<main role="main" class="pb-3 admin-main admin-editor-main">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <h1>Location Section</h1>
+            <p>Edit the title, caption, and address displayed in the Location section.</p>
+
+            <form method="post" asp-page-handler="Save">
+                <div class="mb-3">
+                    <label asp-for="Location.Title" class="form-label">Title</label>
+                    <input asp-for="Location.Title" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Location.Caption" class="form-label">Caption</label>
+                    <input asp-for="Location.Caption" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Location.Location" class="form-label">Location</label>
+                    <input asp-for="Location.Location" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Location.PostcodeShort" class="form-label">Short Postcode</label>
+                    <input asp-for="Location.PostcodeShort" class="form-control" required />
+                </div>
+                <button type="submit" class="btn btn-primary">Save changes</button>
+            </form>
+        </div>
+    </div>
+</main>
