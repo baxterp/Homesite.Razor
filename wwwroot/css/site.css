@@ -261,6 +261,30 @@ body.admin-theme > .container {
     border-color: var(--admin-border);
 }
 
+.admin-theme .services-items-table {
+    --bs-table-color: var(--admin-text);
+    --bs-table-bg: var(--admin-surface);
+    --bs-table-striped-color: var(--admin-text);
+    --bs-table-striped-bg: var(--admin-surface-raised);
+    --bs-table-hover-color: var(--admin-text);
+    --bs-table-hover-bg: #20304a;
+    color: var(--admin-text);
+}
+
+.admin-theme .services-items-table > tbody > tr:nth-of-type(odd) > * {
+    background-color: var(--admin-surface-raised);
+    color: var(--admin-text);
+}
+
+.admin-theme .services-items-table > tbody > tr:nth-of-type(even) > * {
+    background-color: var(--admin-surface);
+    color: var(--admin-text);
+}
+
+.admin-theme .services-items-table > :not(caption) > * > * {
+    border-color: var(--admin-border);
+}
+
 .admin-theme .admin-modal-content {
     border: 1px solid var(--admin-border);
     background-color: var(--admin-surface);
