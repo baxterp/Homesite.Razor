@@ -6,6 +6,7 @@
     var hero = Model.SiteDataModel.Hero;
     var firstName = hero.Title.Split(' ')[0];
     var lastName = hero.Title.Substring(firstName.Length).Trim();
+    var services = Model.SiteDataModel.Services;
 }
 
 <nav id="navbar" class="nav">
@@ -119,67 +120,20 @@
 <section id="services" class="full-height-section section-services">
     <div class="container">
         <div class="section-header">
-            <h2>My Expertise</h2>
-            <p class="section-subtitle">I offer a wide range of development services with extensive experience in Microsoft technologies.</p>
+            <h2>@services.Title</h2>
+            <p class="section-subtitle">@services.Caption</p>
         </div>
-
         <div class="services-grid" id="services-grid">
+        @foreach (var item in services.ServiceItems)
+        {
             <div class="service-card">
                 <div class="service-icon">
-                    <span class="material-symbols-outlined" aria-hidden="true">web</span>
+                    <span class="material-symbols-outlined" aria-hidden="true">@item.IconName</span>
                 </div>
-                <h3>ASP.NET MVC Razor</h3>
-                <p>Experienced in creating and updating Microsoft MVC Razor web application solutions.</p>
+                <h3>@item.Title</h3>
+                <p>@item.Caption.Substring(0, Math.Min(120, item.Caption.Length))</p>
             </div>
-            <div class="service-card">
-                <div class="service-icon">
-                    <span class="material-symbols-outlined" aria-hidden="true">web</span>
-                </div>
-                <h3>ASP.NET MVC Core</h3>
-                <p>Experience since 2019 creating and updating Microsoft MVC Core web application solutions.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">
-                    <span class="material-symbols-outlined" aria-hidden="true">code</span>
-                </div>
-                <h3>Javascript</h3>
-                <p>Commercial experience in developing and maintaining Javascript for web applications.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">
-                    <span class="material-symbols-outlined" aria-hidden="true">account_tree</span>
-                </div>
-                <h3>Javascript Frameworks</h3>
-                <p>Commercial experience in developing and maintaining Javascript frameworks, including ReactJS, Angular, and JQuery for web applications.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">
-                    <span class="material-symbols-outlined" aria-hidden="true">database</span>
-                </div>
-                <h3>SQL Server</h3>
-                <p>Experience with all versions of Microsoft SQL Server since 2000 release.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">
-                    <span class="material-symbols-outlined" aria-hidden="true">code</span>
-                </div>
-                <h3>C# .NET</h3>
-                <p>Experienced since 2006 creating and updating Microsoft C# .NET solutions.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">
-                    <span class="material-symbols-outlined" aria-hidden="true">table_chart</span>
-                </div>
-                <h3>Transactional SQL</h3>
-                <p>Experience since 2008 using Microsoft T-SQL with many successful commercial projects.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">
-                    <span class="material-symbols-outlined" aria-hidden="true">desktop_windows</span>
-                </div>
-                <h3>WPF Applications</h3>
-                <p>Experience since 2010 creating and maintaining Microsoft Windows Presentation Foundation applications.</p>
-            </div>
+        }
         </div>
     </div>
 </section>

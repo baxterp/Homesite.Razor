@@ -12,11 +12,13 @@ namespace Homesite.Razor.Models
             Hero = HeroHelper.GetHeroData(_environment.ContentRootPath);
             ChatAssistant = ChatAssistantHelper.GetChatAssistantData(_environment.ContentRootPath);
             About = AboutHelper.GetAboutData(_environment.ContentRootPath);
+            Services = ServicesHelper.GetServicesData(_environment.ContentRootPath);
             PublishedWork = PublishedWorkModelHelper.GetPublishedWorkData(_environment.ContentRootPath);
         }
 
         public HeroModel Hero { get; set; }
         public AboutModel About { get; set; }
+        public ServicesModel Services { get; set; }
         public PublishedWorkModel PublishedWork { get; set; }
         public ChatAssistantModel ChatAssistant { get; set; }
     }
