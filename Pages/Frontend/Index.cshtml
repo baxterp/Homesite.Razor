@@ -8,6 +8,8 @@
     var lastName = hero.Title.Substring(firstName.Length).Trim();
     var services = Model.SiteDataModel.Services;
     var customCMS = Model.SiteDataModel.CustomCMS;
+    var newsWidgets = Model.SiteDataModel.NewsWidgets;  
+    var chatAssistant = Model.SiteDataModel.ChatAssistant;
 }
 
 <nav id="navbar" class="nav">
@@ -241,42 +243,22 @@
 <section id="widgets" class="full-height-section bg-[#0e1218]">
     <div class="container mx-auto px-4 md:px-6">
         <div class="text-center mb-10">
-            <h2 class="text-3xl md:text-4xl font-bold text-white">News Widgets</h2>
+            <h2 class="text-3xl md:text-4xl font-bold text-white">@newsWidgets.Title</h2>
             <p class="mt-4 text-xl text-gray-400 max-w-2xl mx-auto">
-                Here are my Formula 1, Cryptocurrency,
-                Technology, and UK News widgets, which can be embedded in any website. The news sources are
-                updated 24 times per day.
+                @newsWidgets.Caption
             </p>
         </div>
         <div class="grid grid-cols-1 xl:grid-cols-2 md:grid-cols-1 grid-rows-1 place-items-center gap-2 p-8">
+        @foreach (var widget in newsWidgets.NewsWidgetItems)
+        {
             <div style="text-align: center;">
-                <div style="padding-bottom: 20px;">F1 News</div>
+                <div style="padding-bottom: 20px;">@widget.Title</div>
                 <div>
-                    <iframe scrolling="no" src="https://apitest.baxterpearson.co.uk/Home/F1NewsSmall"
+                    <iframe scrolling="no" src="@widget.iFrameURL"
                             class="iframe loading"></iframe>
                 </div>
             </div>
-            <div style="text-align: center;">
-                <div style="padding-bottom: 20px;">Cryptocurrency News</div>
-                <div>
-                    <iframe scrolling="no" src="https://apitest.baxterpearson.co.uk/Home/CryptoNewsSmall"
-                            class="iframe loading"></iframe>
-                </div>
-            </div>
-            <div style="text-align: center;">
-                <div style="padding-bottom: 20px;">Technology News</div>
-                <div>
-                    <iframe scrolling="no" src="https://apitest.baxterpearson.co.uk/Home/TechNewsSmall"
-                            class="iframe loading"></iframe>
-                </div>
-            </div>
-            <div style="text-align: center;">
-                <div style="padding-bottom: 20px;">UK News</div>
-                <div>
-                    <iframe scrolling="no" src="https://apitest.baxterpearson.co.uk/Home/UKNewsSmall"
-                            class="iframe loading"></iframe>
-                </div>
-            </div>
+        }
         </div>
     </div>
 </section>
@@ -287,8 +269,8 @@
 <section id="chat-assistant" class="full-height-section section-chat">
     <div class="container">
         <div class="section-header">
-            <h2>Chat Assistant</h2>
-            <p class="section-subtitle">Ask about my experience, expertise, and published work.</p>
+            <h2>@chatAssistant.Title</h2>
+            <p class="section-subtitle">@chatAssistant.Caption</p>
         </div>
 
         <div class="chat-card">

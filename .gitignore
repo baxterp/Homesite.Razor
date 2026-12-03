@@ -371,3 +371,5 @@ FodyWeavers.xsd
 /DataFiles/Hero.json
 /DataFiles/PublishedWork.json
 /DataFiles/Services.json
+/DataFiles/CMS.json
+/DataFiles/NewsWidgets.json
