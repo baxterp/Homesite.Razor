@@ -1,0 +1,10 @@
+{
+  "Title": "Custom CMS",
+  "Caption1": "A service where I provide a bespoke website design and custom Content Management System (CMS) tailored to each person\u0027s needs. Built using the latest Microsoft .NET technologies, with long-term support and web hosting provided as part of the service.",
+  "Caption2": "If you are interested, just contact me using one of the ways provided in the first section above, and I can easily provide a working demo version for you to try out for yourself.",
+  "Caption3": "The buttons below provide access to the demo versions of the Custom CMS and Admin Portal, which are readonly.",
+  "DemoFrontendImageURL": "/_frontend/images/cms/books.png",
+  "DemoFrontendButtonText": "https://youtubercms.baxterpearson.co.uk",
+  "DemoAdminImageURL": "/_frontend/images/cms/lady-desk.png",
+  "DemoAdminButtonText": "https://youtubercms.baxterpearson.co.uk/DemoAdmin"
+}

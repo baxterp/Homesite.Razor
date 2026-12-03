@@ -1,0 +1,81 @@
+﻿@page "/Backend/CustomCMS"
+@model Homesite.Razor.Pages.Backend.CustomCMSModel
+@{
+    Layout = "_Layout";
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+{
+    <div class="alert admin-notification admin-notification-success admin-editor-notification" role="status">@Model.StatusMessage</div>
+}
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <div class="alert admin-notification admin-notification-error admin-editor-notification" role="alert">@Model.ErrorMessage</div>
+}
+
+<main role="main" class="pb-3 admin-main admin-editor-main">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <h1>Custom CMS Section</h1>
+            <p>Edit the Custom CMS text, demo images, and button links shown on the homepage.</p>
+
+            <form method="post" asp-page-handler="Save">
+                <div class="mb-3">
+                    <label asp-for="CMS.Title" class="form-label">Title</label>
+                    <input asp-for="CMS.Title" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="CMS.Caption1" class="form-label">First caption</label>
+                    <textarea asp-for="CMS.Caption1" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="CMS.Caption2" class="form-label">Second caption</label>
+                    <textarea asp-for="CMS.Caption2" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="CMS.Caption3" class="form-label">Third caption</label>
+                    <textarea asp-for="CMS.Caption3" class="form-control" rows="3" required></textarea>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <h2 class="h4">Frontend Demo</h2>
+                        <div class="mb-3">
+                            <label for="CMS_DemoFrontendImageURL" class="form-label">Demo image</label>
+                            <input asp-for="CMS.DemoFrontendImageURL" id="CMS_DemoFrontendImageURL" type="hidden" />
+                            @await Component.InvokeAsync("ImageSelector", new
+                            {
+                                fieldName = "CMS.DemoFrontendImageURL",
+                                fieldId = "CMS_DemoFrontendImageURL",
+                                currentValue = Model.CMS.DemoFrontendImageURL
+                            })
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="CMS.DemoFrontendButtonText" class="form-label">Demo button URL</label>
+                            <input asp-for="CMS.DemoFrontendButtonText" class="form-control" type="url" required />
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <h2 class="h4">Admin Demo</h2>
+                        <div class="mb-3">
+                            <label for="CMS_DemoAdminImageURL" class="form-label">Demo image</label>
+                            <input asp-for="CMS.DemoAdminImageURL" id="CMS_DemoAdminImageURL" type="hidden" />
+                            @await Component.InvokeAsync("ImageSelector", new
+                            {
+                                fieldName = "CMS.DemoAdminImageURL",
+                                fieldId = "CMS_DemoAdminImageURL",
+                                currentValue = Model.CMS.DemoAdminImageURL
+                            })
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="CMS.DemoAdminButtonText" class="form-label">Demo button URL</label>
+                            <input asp-for="CMS.DemoAdminButtonText" class="form-control" type="url" required />
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save changes</button>
+            </form>
+        </div>
+    </div>
+</main>
