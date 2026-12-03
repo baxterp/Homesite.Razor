@@ -29,19 +29,19 @@ namespace Homesite.Razor.Pages.Backend
 
         public IActionResult OnPostSave()
         {
-            if (string.IsNullOrWhiteSpace(Assistant.ChatAssistantPrompt))
+            if (string.IsNullOrWhiteSpace(Assistant.IntroductionText) || string.IsNullOrWhiteSpace(Assistant.ChatAssistantPrompt))
             {
-                ErrorMessage = "The assistant prompt is required.";
+                ErrorMessage = "The introduction text and assistant prompt are required.";
                 return Page();
             }
 
             if (!ChatAssistantHelper.SaveChatAssistantData(_environment.ContentRootPath, Assistant))
             {
-                ErrorMessage = "Unable to save the assistant prompt.";
+                ErrorMessage = "Unable to save Chat Assistant data.";
                 return Page();
             }
 
-            StatusMessage = "Assistant prompt saved.";
+            StatusMessage = "Chat Assistant data saved.";
             return Page();
         }
 

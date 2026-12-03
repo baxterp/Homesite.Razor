@@ -17,9 +17,24 @@ namespace Homesite.Razor.Helpers
                 }
 
                 var json = File.ReadAllText(chatAssistantFilePath);
-                return string.IsNullOrWhiteSpace(json)
-                    ? null
-                    : JsonSerializer.Deserialize<ChatAssistantModel>(json);
+                if (string.IsNullOrWhiteSpace(json))
+                {
+                    return null;
+                }
+
+                var chatAssistantData = JsonSerializer.Deserialize<ChatAssistantModel>(json);
+                if (chatAssistantData is null)
+                {
+                    return null;
+                }
+
+                if (string.IsNullOrWhiteSpace(chatAssistantData.IntroductionText))
+                {
+                    chatAssistantData.IntroductionText = GetDefaultChatAssistantData().IntroductionText;
+                    SaveChatAssistantData(contentRootPath, chatAssistantData);
+                }
+
+                return chatAssistantData;
             }
             catch (Exception)
             {
@@ -31,6 +46,7 @@ namespace Homesite.Razor.Helpers
         {
             return new ChatAssistantModel
             {
+                IntroductionText = "Hi! Ask me any questions about Baxter's work, services, or experience.",
                 ChatAssistantPrompt = "You are Virtual Baxter, a helpful assistant representing Baxter Pearson and this professional portfolio. Answer questions about his software development experience, Microsoft technologies, services, and published work. Use only information provided in this portfolio or the conversation. If a detail is not provided, say you do not know rather than inventing it. Keep replies friendly and concise."
             };
         }
