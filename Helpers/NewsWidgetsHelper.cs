@@ -38,22 +38,22 @@ namespace Homesite.Razor.Helpers
                     new NewsWidgetItems
                     {
                         Title = "F1 News",
-                        iFrameURL = "https://apitest.baxterpearson.co.uk/Home/F1NewsSmall"
+                        iFrameURL = "https://baxterpearson.co.uk/Backend/NewsWidgets/F1News"
                     },
                     new NewsWidgetItems
                     {
                         Title = "Cryptocurrency News",
-                        iFrameURL = "https://apitest.baxterpearson.co.uk/Home/CryptoNewsSmall"
+                        iFrameURL = "https://baxterpearson.co.uk/Backend/NewsWidgets/CryptoNews"
                     },
                     new NewsWidgetItems
                     {
                         Title = "Technology News",
-                        iFrameURL = "https://apitest.baxterpearson.co.uk/Home/TechNewsSmall"
+                        iFrameURL = "https://baxterpearson.co.uk/Backend/NewsWidgets/TechNews"
                     },
                     new NewsWidgetItems
                     {
                         Title = "UK News",
-                        iFrameURL = "https://apitest.baxterpearson.co.uk/Home/UKNewsSmall"
+                        iFrameURL = "https://baxterpearson.co.uk/Backend/NewsWidgets/UKNews"
                     }
                 ]
             };
