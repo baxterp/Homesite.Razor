@@ -8,12 +8,15 @@
 
   <ItemGroup>
     <Folder Include="DataFiles\" />
+    <Folder Include="Pages\Backend\Maps\" />
     <Folder Include="wwwroot\_frontend\images\hero\" />
     <Folder Include="wwwroot\_frontend\images\userImages\" />
+    <Folder Include="wwwroot\_frontend\pages\" />
   </ItemGroup>
 
   <ItemGroup>
     <None Include=".github\copilot-instructions.md" />
+    <None Include="wwwroot\_frontend\images\coventry_cv3.html" />
   </ItemGroup>
 
   <ItemGroup>
