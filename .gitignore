@@ -373,3 +373,5 @@ FodyWeavers.xsd
 /DataFiles/Services.json
 /DataFiles/CMS.json
 /DataFiles/NewsWidgets.json
+/DataFiles/Location.json
+/DataFiles/Testimonials.json

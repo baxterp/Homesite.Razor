@@ -1,0 +1,3 @@
+﻿Fix news carousel's title
+Change news services URLs
+Add Authentication to Admin logins

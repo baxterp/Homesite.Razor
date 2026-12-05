@@ -20,7 +20,6 @@
                         {
                             var item = Model.NewsItems[i];
                             var safeLink = F1NewsModel.GetSafeLink(item.Link);
-                            var title = item.Title?.Length > 30 ? item.Title.Substring(0, 30) + "..." : item.Title;
                             var hasImage = Uri.TryCreate(item.ImageURL, UriKind.Absolute, out var imageUri)
                                 && (imageUri.Scheme == Uri.UriSchemeHttps || imageUri.Scheme == Uri.UriSchemeHttp);
                             <div class="carousel-item @(i == 0 ? "active" : string.Empty)">
@@ -30,7 +29,7 @@
                                         <img src="@item.ImageURL" class="f1-news-image" alt="" />
                                     }
                                     <div class="f1-news-content">
-                                        <h2 class="h4">@item.Title</h2>
+                                        <h3 class="h4">@item.Title</h3>
                                         @if (safeLink is not null)
                                         {
                                             <a href="@safeLink" target="_blank" rel="noopener noreferrer" class="f1-news-article-link">Read article</a>

@@ -25,12 +25,7 @@ namespace Homesite.Razor.NewsClients
             var request = new HttpRequestMessage
             {
                 Method = HttpMethod.Get,
-                RequestUri = new Uri("https://cryptocurrency-news3.p.rapidapi.com/cryptonews/0/0"),
-                Headers =
-                {
-                    { "x-rapidapi-key", rapidApiKey },
-                    { "x-rapidapi-host", "cryptocurrency-news3.p.rapidapi.com" },
-                },
+                RequestUri = new Uri("https://rssapi.baxterpearson.co.uk/api/cachednews/cryptonews/0/0")
             };
             using (var response = await client.SendAsync(request))
             {

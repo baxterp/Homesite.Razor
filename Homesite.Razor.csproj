@@ -16,7 +16,6 @@
 
   <ItemGroup>
     <None Include=".github\copilot-instructions.md" />
-    <None Include="wwwroot\_frontend\images\coventry_cv3.html" />
   </ItemGroup>
 
   <ItemGroup>
