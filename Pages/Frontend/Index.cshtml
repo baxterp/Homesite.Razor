@@ -358,8 +358,8 @@
 <section id="location" class="full-height-section section-location">
     <div class="container">
         <div class="section-header location-header">
-            <h2>@location.Title</h2>
-            <p class="section-subtitle">@location.Caption</p>
+            <h2>Location</h2>
+            <p class="section-subtitle">@location.Location, UK</p>
         </div>
 
         <div class="location-grid">
@@ -369,21 +369,14 @@
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>
                     <div>
                         <h4>Address</h4>
-                        <p>@location.Location, @location.PostcodeShort</p>
+                        <p>@location.PostcodeShort, @location.Location, United Kingdom</p>
                     </div>
                 </div>
             </div>
 
             <div class="location-map">
-                <div class="map-overlay" aria-hidden="true">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d38792.12782591447!2d-1.5049728371582074!3d52.39729499999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4870b151701d47c1%3A0x9dc2f08126d0a8ee!2sCoventry%20CV3%2C%20UK!5e0!3m2!1sen!2sus!4v1716835200000!5m2!1sen!2sus&map_id=8f879a0ea603ec0&night_mode=true"
-                            width="100%"
-                            height="100%"
-                            style="border: 0"
-                            loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade"
-                            title="CV3, Coventry, UK Map"></iframe>
-                </div>
+                <div class="map-overlay" aria-hidden="true"></div>
+                <iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyB2NIWI3Tv9iDPrlnowr_0ZqZWoAQydKJU&q=@location.PostcodeShort&maptype=roadmap" allowfullscreen></iframe>
             </div>
         </div>
     </div>
