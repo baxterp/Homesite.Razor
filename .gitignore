@@ -375,3 +375,4 @@ FodyWeavers.xsd
 /DataFiles/NewsWidgets.json
 /DataFiles/Location.json
 /DataFiles/Testimonials.json
+*.webp

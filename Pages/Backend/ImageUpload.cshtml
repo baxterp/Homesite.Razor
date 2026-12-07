@@ -6,11 +6,13 @@
 
 <style>
     .image-upload-heading {
-        text-align: center;
+        text-align: left;
         margin-bottom: 1.5rem;
     }
 
     .image-upload-card {
+        width: 100%;
+        max-width: 1100px;
         overflow: hidden;
         border: 1px solid var(--admin-border);
         border-radius: 0.5rem;
@@ -93,6 +95,14 @@
     <p>New images aspect ratio should match the existing images, in that section</p>
 </div>
 
+@if (!string.IsNullOrWhiteSpace(Model.UploadMessage))
+{
+    <div class="alert admin-notification admin-notification-success admin-editor-notification mt-3 mb-0" role="status">@Model.UploadMessage</div>
+}
+@if (!string.IsNullOrWhiteSpace(Model.UploadError))
+{
+    <div class="alert admin-notification admin-notification-error admin-editor-notification mt-3 mb-0" role="alert">@Model.UploadError</div>
+}
 <div class="image-upload-card">
     <div class="image-upload-card-header">Upload image to userImages</div>
     <div class="image-upload-card-body">
@@ -108,15 +118,6 @@
                 </div>
             </div>
         </form>
-
-        @if (!string.IsNullOrWhiteSpace(Model.UploadMessage))
-        {
-            <div class="alert alert-success mt-3 mb-0" role="status">@Model.UploadMessage</div>
-        }
-        @if (!string.IsNullOrWhiteSpace(Model.UploadError))
-        {
-            <div class="alert alert-danger mt-3 mb-0" role="alert">@Model.UploadError</div>
-        }
     </div>
 </div>
 
