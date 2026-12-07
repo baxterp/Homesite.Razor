@@ -90,70 +90,76 @@
     }
 </style>
 
-<div class="image-upload-heading">
-    <h1>Image Upload</h1>
-    <p>New images aspect ratio should match the existing images, in that section</p>
-</div>
+<main role="main" class="pb-3 admin-main admin-editor-main">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <div class="image-upload-heading">
+                <h1>Image Upload</h1>
+                <p>New images aspect ratio should match the existing images, in that section</p>
+            </div>
 
-@if (!string.IsNullOrWhiteSpace(Model.UploadMessage))
-{
-    <div class="alert admin-notification admin-notification-success admin-editor-notification mt-3 mb-0" role="status">@Model.UploadMessage</div>
-}
-@if (!string.IsNullOrWhiteSpace(Model.UploadError))
-{
-    <div class="alert admin-notification admin-notification-error admin-editor-notification mt-3 mb-0" role="alert">@Model.UploadError</div>
-}
-<div class="image-upload-card">
-    <div class="image-upload-card-header">Upload image to userImages</div>
-    <div class="image-upload-card-body">
-        <form id="image-upload-form" method="post" asp-page-handler="Upload" enctype="multipart/form-data">
-            <label for="image-file" class="form-label">Choose image</label>
-            <div class="row g-3 align-items-start">
-                <div class="col-md-9">
-                    <input id="image-file" name="imageFile" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required />
-                    <div class="image-upload-hint">JPG, PNG, and WEBP image files are supported.</div>
-                </div>
-                <div class="col-md-3">
-                    <button id="image-upload-button" type="submit" class="btn btn-primary w-100">Upload image</button>
+            @if (!string.IsNullOrWhiteSpace(Model.UploadMessage))
+            {
+                <div class="alert admin-notification admin-notification-success admin-editor-notification mt-3 mb-0" role="status">@Model.UploadMessage</div>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.UploadError))
+            {
+                <div class="alert admin-notification admin-notification-error admin-editor-notification mt-3 mb-0" role="alert">@Model.UploadError</div>
+            }
+            <div class="image-upload-card">
+                <div class="image-upload-card-header">Upload image to userImages</div>
+                <div class="image-upload-card-body">
+                    <form id="image-upload-form" method="post" asp-page-handler="Upload" enctype="multipart/form-data">
+                        <label for="image-file" class="form-label">Choose image</label>
+                        <div class="row g-3 align-items-start">
+                            <div class="col-md-9">
+                                <input id="image-file" name="imageFile" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required />
+                                <div class="image-upload-hint">JPG, PNG, and WEBP image files are supported.</div>
+                            </div>
+                            <div class="col-md-3">
+                                <button id="image-upload-button" type="submit" class="btn btn-primary w-100">Upload image</button>
+                            </div>
+                        </div>
+                    </form>
                 </div>
             </div>
-        </form>
-    </div>
-</div>
 
-<div class="image-upload-card mt-4">
-    <div class="image-upload-card-header">User Images viewer</div>
-    <div class="image-upload-card-body">
-        <p class="image-upload-hint mb-3">Only images marked as unused can be deleted.</p>
+            <div class="image-upload-card mt-4">
+                <div class="image-upload-card-header">User Images viewer</div>
+                <div class="image-upload-card-body">
+                    <p class="image-upload-hint mb-3">Only images marked as unused can be deleted.</p>
 
-        @if (Model.UserImages.Count == 0)
-        {
-            <p class="mb-0">There are no uploaded images to display.</p>
-        }
-        else
-        {
-            <div class="user-images-grid">
-                @foreach (var image in Model.UserImages)
-                {
-                    <article class="user-image-card">
-                        <img class="user-image-preview" src="@image.Url" alt="Preview of @image.FileName" loading="lazy" />
-                        <div class="user-image-details">
-                            <span class="user-image-status">@(image.IsUsed ? "Used" : "Unused")</span>
-                            <p class="user-image-name">@image.FileName</p>
-                            @if (!image.IsUsed)
+                    @if (Model.UserImages.Count == 0)
+                    {
+                        <p class="mb-0">There are no uploaded images to display.</p>
+                    }
+                    else
+                    {
+                        <div class="user-images-grid">
+                            @foreach (var image in Model.UserImages)
                             {
-                                <form method="post" asp-page-handler="Delete" onsubmit="return confirm('Delete this unused image?');">
-                                    <input type="hidden" name="fileName" value="@image.FileName" />
-                                    <button type="submit" class="btn user-image-delete">Delete</button>
-                                </form>
+                                <article class="user-image-card">
+                                    <img class="user-image-preview" src="@image.Url" alt="Preview of @image.FileName" loading="lazy" />
+                                    <div class="user-image-details">
+                                        <span class="user-image-status">@(image.IsUsed ? "Used" : "Unused")</span>
+                                        <p class="user-image-name">@image.FileName</p>
+                                        @if (!image.IsUsed)
+                                        {
+                                            <form method="post" asp-page-handler="Delete" onsubmit="return confirm('Delete this unused image?');">
+                                                <input type="hidden" name="fileName" value="@image.FileName" />
+                                                <button type="submit" class="btn user-image-delete">Delete</button>
+                                            </form>
+                                        }
+                                    </div>
+                                </article>
                             }
                         </div>
-                    </article>
-                }
+                    }
+                </div>
             </div>
-        }
+        </div>
     </div>
-</div>
+</main>
 
 <script>
     (() => {
