@@ -57,12 +57,14 @@ namespace Homesite.Razor.Helpers
                     },
                     new WorkCardModel
                     {
-                        Title = "This web site",
-                        ImageUrl = "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=500&auto=format&fit=crop",
-                        ImageAltText = "This web site",
-                        Description = "This website built by me using React JS, and Tailwind CSS with smooth animations and section transitions",
-                        Tags = ["React", "Tailwind CSS", "Vite"],
-                        ButtonLink = new WorkLinkModel { Label = "Code", Url = "https://github.com/baxterp/ReactHomesite" }
+                        Title = "Backjack Game",
+                        ImageUrl = "/_frontend/images/work/blackjack.png",
+                        ImageAltText = "alt",
+                        Description = "A blackjack game I wrote which allows a single player to play Blackjack against a dealer, with a card counting assistant, and stylish UI. Will full mobile view support",
+                        Technology = "ASP.NET Core MVC 10.0",
+                        Tags = ["Blackjack", "C#"],
+                        ButtonLink = new WorkLinkModel { Label = "Live Demo", Url = "https://blackjack.baxterpearson.co.uk/?handler=Deal" },
+                        ApiLink = new WorkLinkModel { Label = "Code", Url = "https://github.com/baxterp/Blackjack" }
                     },
                     new WorkCardModel
                     {
