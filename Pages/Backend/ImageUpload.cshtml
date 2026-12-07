@@ -54,6 +54,15 @@
         height: 180px;
         object-fit: cover;
         border-bottom: 1px solid var(--admin-border);
+        cursor: zoom-in;
+    }
+
+    .user-image-preview-button {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
     }
 
     .user-image-details {
@@ -87,6 +96,27 @@
     .user-image-delete:hover {
         background: #dc3545;
         color: #fff;
+    }
+
+    #image-upload-button.is-ready {
+        animation: image-upload-pulse 1.4s ease-in-out infinite;
+    }
+
+    @@keyframes image-upload-pulse {
+        0%, 100% {
+            box-shadow: 0 0 0 0 rgb(100 214 197 / 0%), 0 0 0.25rem rgb(100 214 197 / 35%);
+        }
+
+        50% {
+            box-shadow: 0 0 0 0.45rem rgb(100 214 197 / 25%), 0 0 1rem rgb(100 214 197 / 70%);
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        #image-upload-button.is-ready {
+            animation: none;
+            box-shadow: 0 0 0.75rem rgb(100 214 197 / 70%);
+        }
     }
 </style>
 
@@ -139,7 +169,9 @@
                             @foreach (var image in Model.UserImages)
                             {
                                 <article class="user-image-card">
-                                    <img class="user-image-preview" src="@image.Url" alt="Preview of @image.FileName" loading="lazy" />
+                                    <button type="button" class="user-image-preview-button" data-bs-toggle="modal" data-bs-target="#userImagePreviewModal" data-image-url="@image.Url" data-image-alt="Preview of @image.FileName" aria-label="Preview @image.FileName">
+                                        <img class="user-image-preview" src="@image.Url" alt="" loading="lazy" />
+                                    </button>
                                     <div class="user-image-details">
                                         <span class="user-image-status">@(image.IsUsed ? "Used" : "Unused")</span>
                                         <p class="user-image-name">@image.FileName</p>
@@ -161,10 +193,29 @@
     </div>
 </main>
 
+<div class="modal fade" id="userImagePreviewModal" tabindex="-1" aria-labelledby="userImagePreviewModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content admin-modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="userImagePreviewModalLabel">Image Preview</h2>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="userImagePreviewModalImage" class="img-fluid" alt="" />
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
     (() => {
         const form = document.getElementById("image-upload-form");
+        const fileInput = document.getElementById("image-file");
         const button = document.getElementById("image-upload-button");
+
+        fileInput.addEventListener("change", () => {
+            button.classList.toggle("is-ready", fileInput.files.length > 0);
+        });
 
         form.addEventListener("submit", (event) => {
             if (!form.reportValidity()) {
@@ -173,7 +224,23 @@
             }
 
             button.disabled = true;
+            button.classList.remove("is-ready");
             button.textContent = "Uploading...";
+        });
+
+        const previewModal = document.getElementById("userImagePreviewModal");
+        const previewImage = document.getElementById("userImagePreviewModalImage");
+
+        document.querySelectorAll(".user-image-preview-button").forEach((previewButton) => {
+            previewButton.addEventListener("click", () => {
+                previewImage.src = previewButton.dataset.imageUrl;
+                previewImage.alt = previewButton.dataset.imageAlt;
+            });
+        });
+
+        previewModal.addEventListener("hidden.bs.modal", () => {
+            previewImage.removeAttribute("src");
+            previewImage.alt = "";
         });
     })();
 </script>
