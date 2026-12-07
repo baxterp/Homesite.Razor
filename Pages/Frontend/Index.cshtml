@@ -226,7 +226,14 @@
                                 @card.ButtonLink.Label
                             </a>
                         }
-                        @if (card.ApiLink is not null && !string.IsNullOrWhiteSpace(card.ApiLink.Url))
+                        @if (card.ApiLink is not null && !string.IsNullOrWhiteSpace(card.ApiLink.Label) && card.ApiLink.Label == "Code")
+                        {
+                            <a href="@card.ApiLink.Url" target="_blank" rel="noopener noreferrer" class="work-link">
+                                <span class="work-icon work-icon-external" aria-hidden="true"></span>
+                                @card.ApiLink.Label
+                            </a>
+                        }
+                        else if (card.ApiLink is not null && !string.IsNullOrWhiteSpace(card.ApiLink.Url))
                         {
                             <a href="@card.ApiLink.Url" target="_blank" rel="noopener noreferrer" class="work-link" data-api-url="@card.ApiLink.ApiUrl" data-api-title="@card.ApiLink.ApiTitle">
                                 <span class="work-icon work-icon-external" aria-hidden="true"></span>
