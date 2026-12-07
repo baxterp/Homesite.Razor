@@ -62,7 +62,7 @@ namespace Homesite.Razor.Helpers
                         ImageAltText = "alt",
                         Description = "A blackjack game I wrote which allows a single player to play Blackjack against a dealer, with a card counting assistant, and stylish UI. Will full mobile view support",
                         Technology = "ASP.NET Core MVC 10.0",
-                        Tags = ["Blackjack", "C#"],
+                        Tags = ["C#", "ASP.NET 10", "MVC Razor", "Blackjack"],
                         ButtonLink = new WorkLinkModel { Label = "Live Demo", Url = "https://blackjack.baxterpearson.co.uk/?handler=Deal" },
                         ApiLink = new WorkLinkModel { Label = "Code", Url = "https://github.com/baxterp/Blackjack" }
                     },
