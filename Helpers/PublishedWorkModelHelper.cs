@@ -43,17 +43,19 @@ namespace Homesite.Razor.Helpers
                         Description = "ASP.NET Core application that uses OpenAI's ChatGPT to perform various useful tasks",
                         Technology = "ASP.NET Core MVC 8.0",
                         Tags = ["ASP.NET Core", "OpenAI API", "ChatGPT"],
-                        ButtonLink = new WorkLinkModel { Label = "Live Demo", Url = "https://openai.baxterpearson.co.uk/" }
+                        ButtonLink = new WorkLinkModel { Label = "Live Demo", Url = "https://openai.baxterpearson.co.uk/" },
+                        ApiLink = new WorkLinkModel { Label = "Code", Url = "https://github.com/baxterp/ChatGPT.Examples.Web" }
                     },
                     new WorkCardModel
                     {
-                        Title = "Stockfish .NET Chess Demo Site",
+                        Title = "Multi Engine Chess Demo Site",
                         ImageUrl = "https://images.unsplash.com/photo-1586165368502-1bad197a6461?q=80&w=500&auto=format&fit=crop",
-                        ImageAltText = "Stockfish .NET Chess Demo Site",
-                        Description = "ASP.NET Core MVC 8.0 site which uses the Stockfish 19 chess engine to play chess games against an opponent. It's fully featured, including move validation, game history, AI opponent difficulty levels, dark mode, game analysis, and multiple chessboard designs.",
+                        ImageAltText = "Multi Engine .NET Chess Demo Site",
+                        Description = "ASP.NET Core MVC 8.0 site which uses the Stockfish 19 and Leela Zero chess engines to play chess games against an opponent. It's fully featured, including move validation, game history, AI opponent difficulty levels, dark mode, game analysis, and multiple chessboard designs.",
                         Technology = "ASP.NET Core MVC 8.0",
                         Tags = ["ASP.NET Core", "MVC", "Chess Engine"],
-                        ButtonLink = new WorkLinkModel { Label = "Live Demo", Url = "https://chess.baxterpearson.co.uk/" }
+                        ButtonLink = new WorkLinkModel { Label = "Live Demo", Url = "https://chess.baxterpearson.co.uk/" },
+                        ApiLink = new WorkLinkModel { Label = "Code", Url = "https://github.com/baxterp/Chess.Stockfish.Web" }
                     },
                     new WorkCardModel
                     {

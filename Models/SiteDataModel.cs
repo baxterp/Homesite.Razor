@@ -10,7 +10,7 @@ namespace Homesite.Razor.Models
             _environment = environment;
 
             Hero = HeroHelper.GetHeroData(_environment.ContentRootPath);
-            ChatAssistant = ChatAssistantHelper.GetChatAssistantData(_environment.ContentRootPath);
+            ChatAssistant = ChatAssistantHelper.GetChatAssistantData(_environment.ContentRootPath, true);
             About = AboutHelper.GetAboutData(_environment.ContentRootPath);
             Services = ServicesHelper.GetServicesData(_environment.ContentRootPath);
             CustomCMS = CMSHelper.GetCMSData(_environment.ContentRootPath);
@@ -18,6 +18,7 @@ namespace Homesite.Razor.Models
             NewsWidgets = NewsWidgetsHelper.GetNewsWidgetsData(_environment.ContentRootPath);
             Testimonials = TestimonialsHelper.GetTestimonialsData(_environment.ContentRootPath);
             Location = LocationHelper.GetLocationData(_environment.ContentRootPath);
+            Seo = SeoHelper.GetSeoData(_environment.ContentRootPath);
         }
 
         public HeroModel Hero { get; set; }
@@ -29,5 +30,6 @@ namespace Homesite.Razor.Models
         public ChatAssistantModel ChatAssistant { get; set; }
         public TestimonialsModel Testimonials { get; set; }
         public LocationModel Location { get; set; }
+        public SeoModel? Seo { get; set; }
     }
 }

@@ -47,7 +47,7 @@ namespace Homesite.Razor.Pages.Backend
 
         private void LoadAssistantData()
         {
-            var assistantData = ChatAssistantHelper.GetChatAssistantData(_environment.ContentRootPath);
+            var assistantData = ChatAssistantHelper.GetChatAssistantData(_environment.ContentRootPath, false);
             if (assistantData is null)
             {
                 ErrorMessage = "Unable to load the assistant prompt.";

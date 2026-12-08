@@ -176,7 +176,7 @@
         var response = await fetch('api/OpenAI/GetResponse', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt: prompt })
+          body: JSON.stringify({ prompt: prompt, IsChatAssistant: true })
         });
 
         if (!response.ok) throw new Error('The chat service returned an error.');

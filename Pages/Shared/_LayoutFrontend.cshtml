@@ -1,12 +1,40 @@
-﻿<!DOCTYPE html>
+﻿@using Homesite.Razor.Models
+@{
+    var seo = ViewData["Seo"] as SeoModel ?? new SeoModel();
+}
+<!DOCTYPE html>
 
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="~/_frontend/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Baxter Pearson - Software Engineer</title>
-    <meta name="description" content="Baxter Pearson, Fullstack Microsoft Software and Web Developer based in Coventry, UK." />
+    <title>@seo.Title</title>
+    <meta name="description" content="@seo.Description" />
+    @if (!string.IsNullOrWhiteSpace(seo.Keywords))
+    {
+    <meta name="keywords" content="@seo.Keywords" />
+    }
+    @if (!string.IsNullOrWhiteSpace(seo.CanonicalUrl))
+    {
+    <link rel="canonical" href="@seo.CanonicalUrl" />
+    }
+    <meta name="robots" content="@seo.Robots" />
+    <meta property="og:title" content="@(string.IsNullOrWhiteSpace(seo.OpenGraphTitle) ? seo.Title : seo.OpenGraphTitle)" />
+    <meta property="og:description" content="@(string.IsNullOrWhiteSpace(seo.OpenGraphDescription) ? seo.Description : seo.OpenGraphDescription)" />
+    <meta property="og:type" content="@seo.OpenGraphType" />
+    <meta property="og:locale" content="@seo.Locale" />
+    @if (!string.IsNullOrWhiteSpace(seo.OpenGraphImageUrl))
+    {
+    <meta property="og:image" content="@seo.OpenGraphImageUrl" />
+    }
+    <meta name="twitter:card" content="@seo.TwitterCard" />
+    <meta name="twitter:title" content="@(string.IsNullOrWhiteSpace(seo.TwitterTitle) ? seo.Title : seo.TwitterTitle)" />
+    <meta name="twitter:description" content="@(string.IsNullOrWhiteSpace(seo.TwitterDescription) ? seo.Description : seo.TwitterDescription)" />
+    @if (!string.IsNullOrWhiteSpace(seo.TwitterImageUrl))
+    {
+    <meta name="twitter:image" content="@seo.TwitterImageUrl" />
+    }
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />

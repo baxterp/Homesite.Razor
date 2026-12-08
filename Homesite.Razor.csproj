@@ -22,4 +22,13 @@
     <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="15.1.1" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="TextFiles\AssistantInstructions.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TextFiles\Baxter.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

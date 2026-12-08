@@ -3,12 +3,15 @@
 @{
     ViewData["Title"] = "Baxter Pearson";
     Layout = "_LayoutFrontend";
+    ViewData["Seo"] = Model.SiteDataModel.Seo;
     var hero = Model.SiteDataModel.Hero;
+    var about = Model.SiteDataModel.About;
     var firstName = hero.Title.Split(' ')[0];
     var lastName = hero.Title.Substring(firstName.Length).Trim();
     var services = Model.SiteDataModel.Services;
     var customCMS = Model.SiteDataModel.CustomCMS;
     var newsWidgets = Model.SiteDataModel.NewsWidgets;  
+    var publishedWork = Model.SiteDataModel.PublishedWork;
     var chatAssistant = Model.SiteDataModel.ChatAssistant;
     var testimonials = Model.SiteDataModel.Testimonials;
     var location = Model.SiteDataModel.Location;
@@ -21,14 +24,14 @@
 
             <div class="nav-links nav-desktop">
                 <a href="#" class="nav-item nav-top-link">Home</a>
-                <a href="#about" class="nav-item">About</a>
-                <a href="#services" class="nav-item">My Expertise</a>
-                <a href="#custom-cms" class="nav-item">Custom CMS</a>
-                <a href="#published-work" class="nav-item">Published Work</a>
-                <a href="#widgets" class="nav-item">News Widgets</a>
-                <a href="#chat-assistant" class="nav-item">Chat Assistant</a>
-                <a href="#testimonials" class="nav-item">Testimonials</a>
-                <a href="#location" class="nav-item">Location</a>
+                <a href="#about" class="nav-item">@about.Title</a>
+                <a href="#services" class="nav-item">@services.Title</a>
+                <a href="#custom-cms" class="nav-item">@customCMS.Title</a>
+                <a href="#published-work" class="nav-item">@publishedWork.Title</a>
+                <a href="#widgets" class="nav-item">@newsWidgets.Title</a>
+                <a href="#chat-assistant" class="nav-item">@chatAssistant.Title</a>
+                <a href="#testimonials" class="nav-item">@testimonials.Title</a>
+                <a href="#location" class="nav-item">@location.Title</a>
             </div>
 
             <button id="menu-button" class="menu-button" aria-label="Toggle menu" aria-expanded="false">
@@ -40,14 +43,14 @@
 
         <div id="mobile-menu" class="mobile-menu" hidden>
             <a href="#" class="nav-top-link">Home</a>
-            <a href="#about">About</a>
-            <a href="#services">My Expertise</a>
-            <a href="#custom-cms">Custom CMS</a>
-            <a href="#published-work">Published Work</a>
-            <a href="#widgets">News Widgets</a>
-            <a href="#chat-assistant">Chat Assistant</a>
-            <a href="#testimonials">Testimonials</a>
-            <a href="#location">Location</a>
+            <a href="#about">@about.Title</a>
+            <a href="#services">@services.Title</a>
+            <a href="#custom-cms">@customCMS.Title</a>
+            <a href="#published-work">@publishedWork.Title</a>
+            <a href="#widgets">@newsWidgets.Title</a>
+            <a href="#chat-assistant">@chatAssistant.Title</a>
+            <a href="#testimonials">@testimonials.Title</a>
+            <a href="#location">@location.Title</a>
         </div>
     </div>
 </nav>
@@ -93,12 +96,12 @@
             </a>
         </div>
 
-        <div class="hero-cms" id="hero-cms">
+        <!--<div class="hero-cms" id="hero-cms">
             <a href="#custom-cms" class="contact-link">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></svg>
                 <span>Custom CMS Below</span>
             </a>
-        </div>
+        </div>-->
     </div>
 </section>
 
@@ -106,15 +109,16 @@
 <section id="about" class="full-height-section section-about">
     <div class="container">
         <div class="section-header">
-            <h2>About Me</h2>
+            <h2>@about.Title</h2>
         </div>
 
         <div class="about-card-wrap">
             <div class="about-card">
                 <div class="about-card-inner">
-                    <p>I have been a commercial software developer since year 2000. I have experience with many software, and web platforms, encompassing the latest industry trends.</p>
-                    <p>I pride myself on producing software to the highest standards. For examples of my work and services offered please see below.</p>
-                    <p class="mb-0">I will consider new projects of all types which fit my skillset. Please contact me for further discussion.</p>
+                    <p class="mb-0">@about.Caption1</p>
+                    <br />
+                    <p>@about.Caption2</p>
+                    <p class="mb-0">@about.Caption3</p> 
                 </div>
             </div>
         </div>

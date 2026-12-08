@@ -21,7 +21,7 @@ public sealed class OpenAIController(
     {
         try
         {
-            var assistantModel = ChatAssistantHelper.GetChatAssistantData(environment.ContentRootPath);
+            var assistantModel = ChatAssistantHelper.GetChatAssistantData(environment.ContentRootPath, request.IsChatAssistant);
             if (assistantModel is null || string.IsNullOrWhiteSpace(assistantModel.ChatAssistantPrompt))
             {
                 logger.LogError("Unable to load a valid chat assistant prompt.");
@@ -66,6 +66,9 @@ public sealed class OpenAIRequest
 {
     [Required]
     public string Prompt { get; init; } = string.Empty;
+
+    [Required]
+    public bool IsChatAssistant { get; init; } = true;
 }
 
 public sealed record OpenAIResponse(string Response);
