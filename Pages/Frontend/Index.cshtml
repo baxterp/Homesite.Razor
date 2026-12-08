@@ -230,10 +230,11 @@
                                 @card.ButtonLink.Label
                             </a>
                         }
-                        @if (card.ApiLink is not null && !string.IsNullOrWhiteSpace(card.ApiLink.Label) && card.ApiLink.Label == "Code")
+                        @if (card.ApiLink is not null && card.ApiLink.ApiTitle is null && card.ApiLink.ApiUrl is null
+                                && !string.IsNullOrEmpty(card.ApiLink.Label) && !string.IsNullOrEmpty(card.ApiLink.Url))
                         {
                             <a href="@card.ApiLink.Url" target="_blank" rel="noopener noreferrer" class="work-link">
-                                <span class="work-icon work-icon-external" aria-hidden="true"></span>
+                                    <span class="work-icon work-icon-github" aria-hidden="true"></span>
                                 @card.ApiLink.Label
                             </a>
                         }
