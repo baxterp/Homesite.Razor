@@ -41,42 +41,106 @@ body.admin-theme > .container {
 }
 
 .admin-navbar {
-    min-height: 4.25rem;
+    min-height: 5rem;
     margin-bottom: 0 !important;
     border: 0 !important;
     background: transparent !important;
 }
 
+.admin-navbar-inner {
+    max-width: 1540px;
+    padding: 0.65rem clamp(1rem, 3vw, 2.5rem);
+}
+
+.admin-brand {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.75rem;
+    margin-right: clamp(1rem, 3vw, 3rem);
+    color: var(--admin-text) !important;
+}
+
+.admin-brand-mark {
+    display: grid;
+    width: 2.6rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid rgb(101 214 196 / 45%);
+    border-radius: 0.8rem;
+    background: linear-gradient(145deg, rgb(101 214 196 / 22%), rgb(101 214 196 / 7%));
+    color: var(--admin-accent);
+    font-size: 1.25rem;
+    font-weight: 800;
+    box-shadow: 0 0 1.5rem rgb(101 214 196 / 10%);
+}
+
+.admin-brand-copy {
+    display: grid;
+    gap: 0.05rem;
+    line-height: 1.15;
+}
+
+.admin-brand-copy strong {
+    font-size: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.admin-brand-copy small {
+    color: var(--admin-muted);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.admin-navbar .navbar-collapse {
+    align-items: center;
+    justify-content: space-between;
+}
+
 .admin-navbar .navbar-nav {
-    gap: 0.5rem;
+    gap: 0.35rem;
 }
 
 .admin-navbar .nav-link {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.65rem 1rem;
-    border: 1px solid rgb(154 171 194 / 32%);
+    padding: 0.65rem 0.85rem;
+    border: 1px solid transparent;
     border-radius: 0.65rem;
-    background: var(--admin-surface);
+    background: transparent;
     color: var(--admin-text) !important;
+    font-size: 0.9rem;
     font-weight: 600;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%), 0 4px 12px rgb(0 0 0 / 16%);
-    transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.admin-navbar .nav-link .material-symbols-outlined {
+    color: var(--admin-muted);
+    font-size: 1.2rem;
 }
 
 .admin-navbar .nav-link:hover,
 .admin-navbar .nav-link:focus {
-    transform: translateY(-1px);
-    border-color: var(--admin-accent);
-    background: var(--admin-surface-raised);
+    border-color: rgb(101 214 196 / 18%);
+    background: rgb(101 214 196 / 8%);
     color: var(--admin-accent) !important;
-    box-shadow: 0 0 0 3px rgb(101 214 196 / 12%), 0 6px 16px rgb(0 0 0 / 22%);
+}
+
+.admin-navbar .nav-link:hover .material-symbols-outlined,
+.admin-navbar .nav-link:focus .material-symbols-outlined {
+    color: var(--admin-accent);
 }
 
 .admin-navbar .admin-dropdown-toggle {
     font: inherit;
     cursor: pointer;
+}
+
+.admin-navbar .dropdown-toggle::after {
+    margin-left: 0.1rem;
+    vertical-align: 0.15em;
 }
 
 .admin-navbar .admin-navbar-toggler {
@@ -85,6 +149,224 @@ body.admin-theme > .container {
     border-radius: 0.65rem;
     background: var(--admin-surface);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%), 0 4px 12px rgb(0 0 0 / 16%);
+}
+
+.admin-account-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: 1rem;
+}
+
+.admin-account-controls form {
+    margin: 0;
+}
+
+.admin-account-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--admin-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.admin-account-avatar {
+    display: grid;
+    width: 2rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid var(--admin-border);
+    border-radius: 50%;
+    background: var(--admin-surface-raised);
+    color: var(--admin-accent);
+    font-weight: 700;
+}
+
+.admin-account-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--admin-border);
+    border-radius: 0.6rem;
+    background: rgb(18 28 45 / 72%);
+    color: var(--admin-text) !important;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.admin-account-action:hover,
+.admin-account-action:focus-visible {
+    border-color: rgb(101 214 196 / 45%);
+    background: rgb(101 214 196 / 10%);
+    color: var(--admin-accent) !important;
+}
+
+.admin-account-action .material-symbols-outlined {
+    font-size: 1.1rem;
+}
+
+.admin-navbar-inner,
+.admin-content-container {
+    width: 100%;
+    max-width: 1540px;
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: clamp(1rem, 3vw, 2.5rem);
+    padding-left: clamp(1rem, 3vw, 2.5rem);
+    box-sizing: border-box;
+}
+
+body.admin-theme > .admin-content-container {
+    flex: 1 0 auto;
+}
+
+.auth-shell {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    background:
+        radial-gradient(ellipse at 50% 20%, rgb(101 214 196 / 9%), transparent 34rem),
+        radial-gradient(ellipse at top, #17243a 0, var(--admin-bg) 58%);
+}
+
+.auth-brand {
+    margin: 0 0 1.75rem;
+}
+
+.auth-card {
+    width: min(100%, 28rem);
+    padding: clamp(1.5rem, 5vw, 2.5rem);
+    border: 1px solid rgb(154 171 194 / 19%);
+    border-radius: 1.15rem;
+    background: linear-gradient(145deg, rgb(24 37 58 / 97%), rgb(15 25 41 / 98%));
+    box-shadow: 0 28px 80px rgb(0 0 0 / 42%), inset 0 1px 0 rgb(255 255 255 / 4%);
+}
+
+.auth-card-heading {
+    margin-bottom: 1.75rem;
+}
+
+.auth-kicker {
+    display: inline-block;
+    margin-bottom: 0.65rem;
+    color: var(--admin-accent);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.auth-card-heading h1,
+.auth-denied-card h1 {
+    margin: 0 0 0.55rem;
+    font-size: clamp(1.6rem, 5vw, 2rem);
+}
+
+.auth-card-heading p,
+.auth-denied-card p {
+    margin: 0;
+    color: var(--admin-muted);
+    line-height: 1.6;
+}
+
+.auth-form .form-label {
+    margin-bottom: 0.45rem;
+    color: #dce5f2;
+    font-size: 0.87rem;
+    font-weight: 600;
+}
+
+.auth-input {
+    min-height: 3rem;
+    border: 1px solid #34445c;
+    border-radius: 0.6rem;
+    background: #0c1524;
+    color: var(--admin-text);
+}
+
+.auth-input::placeholder {
+    color: #71829a;
+}
+
+.auth-input:focus {
+    border-color: var(--admin-accent);
+    background: #0c1524;
+    color: var(--admin-text);
+    box-shadow: 0 0 0 0.22rem rgb(101 214 196 / 14%);
+}
+
+.auth-submit {
+    display: flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 1.4rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 0.6rem;
+    background: var(--admin-accent);
+    color: #08201e !important;
+    font-weight: 750;
+    box-shadow: 0 8px 22px rgb(101 214 196 / 16%);
+    transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.auth-submit:hover,
+.auth-submit:focus-visible {
+    transform: translateY(-1px);
+    background: var(--admin-accent-hover);
+    color: #08201e !important;
+    box-shadow: 0 12px 28px rgb(101 214 196 / 24%);
+}
+
+.auth-security-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    margin: 1.5rem 0 0;
+    color: var(--admin-muted);
+    font-size: 0.78rem;
+}
+
+.auth-security-note .material-symbols-outlined {
+    color: var(--admin-accent);
+    font-size: 1rem;
+}
+
+.auth-footer {
+    margin: 1.5rem 0 0;
+    color: #73839a;
+    font-size: 0.75rem;
+}
+
+.auth-footer span {
+    padding: 0 0.3rem;
+    color: var(--admin-accent);
+}
+
+.auth-denied-card {
+    text-align: center;
+}
+
+.auth-denied-icon {
+    display: block;
+    margin-bottom: 1rem;
+    color: #f0a36d;
+    font-size: 2.5rem;
+}
+
+.auth-denied-card .auth-submit {
+    justify-content: center;
 }
 
 .admin-navbar .admin-navbar-toggler:focus {
@@ -149,8 +431,45 @@ body.admin-theme > .container {
     padding: clamp(1.5rem, 4vw, 3rem) !important;
     border: 1px solid var(--admin-border);
     border-radius: 1rem;
-    background: linear-gradient(145deg, rgb(24 37 58 / 94%), rgb(18 28 45 / 96%));
-    box-shadow: 0 24px 60px rgb(0 0 0 / 22%);
+    background: linear-gradient(145deg, rgb(20 32 51 / 96%), rgb(15 25 41 / 98%));
+    box-shadow: 0 22px 55px rgb(0 0 0 / 25%), inset 0 1px 0 rgb(255 255 255 / 2%);
+}
+
+.admin-footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 1540px;
+    padding: 0.2rem clamp(1rem, 3vw, 2.5rem);
+    font-size: 0.8rem;
+}
+
+.admin-footer-separator {
+    padding: 0 0.3rem;
+    color: var(--admin-border);
+}
+
+@media (max-width: 991.98px) {
+    .admin-navbar .navbar-collapse {
+        align-items: stretch;
+        padding: 0.75rem 0 0.5rem;
+    }
+
+    .admin-navbar .navbar-nav {
+        gap: 0.2rem;
+    }
+
+    .admin-navbar .nav-link {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .admin-account-controls {
+        justify-content: flex-start;
+        margin: 0.75rem 0 0;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--admin-border);
+    }
 }
 
 @media (min-width: 768px) {

@@ -20,69 +20,67 @@
 </head>
 <body class="admin-theme">
     <header class="admin-header">
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3 admin-navbar">
-            <div class="container">
+        <nav class="navbar navbar-expand-lg admin-navbar">
+            <div class="container-fluid admin-navbar-inner">
+                <a class="admin-brand" asp-area="" asp-page="/Backend/Index" aria-label="Homesite CMS dashboard">
+                    <span class="admin-brand-mark">H</span>
+                    <span class="admin-brand-copy"><strong>Homesite</strong><small>CONTENT STUDIO</small></span>
+                </a>
                 <button class="navbar-toggler admin-navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#admin-navbar-collapse" aria-controls="admin-navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="admin-navbar-toggle-icon" aria-hidden="true"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between" id="admin-navbar-collapse">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="navbar-collapse collapse" id="admin-navbar-collapse">
+                    <ul class="navbar-nav admin-primary-nav">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Backend/Index">Home</a>
+                            <a class="nav-link" asp-area="" asp-page="/Backend/Index"><span class="material-symbols-outlined" aria-hidden="true">dashboard</span>Dashboard</a>
                         </li>
                         <li class="nav-item dropdown">
-                            <button class="nav-link dropdown-toggle admin-dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                Edit Sections
-                            </button>
+                            <button class="nav-link dropdown-toggle admin-dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><span class="material-symbols-outlined" aria-hidden="true">edit_note</span>Content</button>
                             <ul class="dropdown-menu admin-dropdown-menu">
                                 <li><a class="dropdown-item" asp-area="" asp-page="/Backend/Hero">Hero</a></li>
                                 <li><a class="dropdown-item" asp-area="" asp-page="/Backend/About">About</a></li>
                                 <li><a class="dropdown-item" asp-area="" asp-page="/Backend/Services">Services</a></li>
                                 <li><a class="dropdown-item" asp-area="" asp-page="/Backend/CustomCMS">Custom CMS</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-page="/Backend/NewsWidgets">News Widgets</a></li>
                                 <li><a class="dropdown-item" asp-area="" asp-page="/Backend/PublishedWork">Published Work</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-page="/Backend/ChatAssistant">Chat Assistant</a></li>
                                 <li><a class="dropdown-item" asp-area="" asp-page="/Backend/Testimonials">Testimonials</a></li>
                                 <li><a class="dropdown-item" asp-area="" asp-page="/Backend/Location">Location</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <button class="nav-link dropdown-toggle admin-dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><span class="material-symbols-outlined" aria-hidden="true">widgets</span>Tools</button>
+                            <ul class="dropdown-menu admin-dropdown-menu">
+                                <li><a class="dropdown-item" asp-area="" asp-page="/Backend/NewsWidgets">News Widgets</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/Backend/ChatAssistant">Chat Assistant</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/Backend/ImageUpload">Media Library</a></li>
                                 <li><a class="dropdown-item" asp-area="" asp-page="/Backend/SiteSettings">Site Settings</a></li>
-@*                                 <li><a class="dropdown-item" asp-area="" asp-page="/Backend/NewsWidgets/F1News">F1 News</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-page="/Backend/NewsWidgets/CryptoNews">Crypto News</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-page="/Backend/NewsWidgets/TechNews">Tech News</a></li>
-                                <li><a class="dropdown-item" asp-area="" asp-page="/Backend/NewsWidgets/UKNews">UK News</a></li>
- *@                            </ul>
+                            </ul>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Backend/ImageUpload">Upload Images</a>
-                        </li>
+                    </ul>
+                    <div class="admin-account-controls">
                         @if (authenticationEnabled && User.Identity?.IsAuthenticated == true)
                         {
-                            <li class="nav-item d-flex align-items-center ms-sm-auto">
-                                <span class="nav-link text-dark">@User.Identity.Name</span>
-                            </li>
-                            <li class="nav-item">
-                                <form method="post" asp-page="/Auth/Logout" class="d-flex align-items-center h-100">
-                                    <button type="submit" class="nav-link text-dark border-0 bg-transparent">Sign out</button>
-                                </form>
-                            </li>
+                            <span class="admin-account-name"><span class="admin-account-avatar">@(User.Identity.Name?.Substring(0, 1).ToUpperInvariant())</span><span>@User.Identity.Name</span></span>
+                            <form method="post" asp-page="/Auth/Logout">
+                                <button type="submit" class="admin-account-action"><span class="material-symbols-outlined" aria-hidden="true">logout</span>Sign out</button>
+                            </form>
                         }
                         else if (authenticationEnabled)
                         {
-                            <li class="nav-item ms-sm-auto">
-                                <a class="nav-link text-dark" asp-page="/Auth/Login">Sign in</a>
-                            </li>
+                            <a class="admin-account-action" asp-page="/Auth/Login"><span class="material-symbols-outlined" aria-hidden="true">login</span>Sign in</a>
                         }
-                    </ul>
+                    </div>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
+    <div class="admin-content-container">
         @RenderBody()
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-             &copy; 2026 - Homesite.Razor - <a asp-area="" asp-page="/Privacy">Privacy</a>
+    <footer class="footer admin-footer">
+        <div class="container admin-footer-inner">
+            <span>Homesite Content Studio <span class="admin-footer-separator">/</span> Admin workspace</span>
+            <a asp-area="" asp-page="/Privacy">Privacy</a>
         </div>
     </footer>
 

@@ -11,33 +11,45 @@
     <title>Set Up Admin Account</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body class="admin-theme">
-    <main class="container py-5" style="max-width: 32rem">
-        <section class="admin-main">
-            <h1 class="h3">Set Up Admin Account</h1>
-            <p>Create the first administrator account for this site.</p>
+    <main class="auth-shell">
+        <a class="admin-brand auth-brand" asp-page="/Backend/Index" aria-label="Homesite Content Studio">
+            <span class="admin-brand-mark">H</span>
+            <span class="admin-brand-copy"><strong>Homesite</strong><small>CONTENT STUDIO</small></span>
+        </a>
+        <section class="auth-card">
+            <div class="auth-card-heading">
+                <span class="auth-kicker">FIRST-TIME SETUP</span>
+                <h1>Create admin account</h1>
+                <p>Set up secure access to your site management tools.</p>
+            </div>
             @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
             {
                 <div class="alert admin-notification admin-notification-error" role="alert">@Model.ErrorMessage</div>
             }
-            <form method="post">
+            <form method="post" class="auth-form">
                 <input type="hidden" asp-for="ReturnUrl" />
                 <div class="mb-3">
                     <label asp-for="UserName" class="form-label">Username</label>
-                    <input asp-for="UserName" class="form-control" autocomplete="username" required />
+                    <input asp-for="UserName" class="form-control auth-input" autocomplete="username" placeholder="Choose a username" required />
                 </div>
                 <div class="mb-3">
                     <label asp-for="Password" class="form-label">Password</label>
-                    <input asp-for="Password" type="password" class="form-control" autocomplete="new-password" required />
+                    <input asp-for="Password" type="password" class="form-control auth-input" autocomplete="new-password" placeholder="Create a password" required />
                 </div>
                 <div class="mb-3">
                     <label asp-for="ConfirmPassword" class="form-label">Confirm password</label>
-                    <input asp-for="ConfirmPassword" type="password" class="form-control" autocomplete="new-password" required />
+                    <input asp-for="ConfirmPassword" type="password" class="form-control auth-input" autocomplete="new-password" placeholder="Enter the password again" required />
                 </div>
-                <button type="submit" class="btn btn-primary">Create admin account</button>
+                <button type="submit" class="btn btn-primary auth-submit">Create account <span aria-hidden="true">→</span></button>
             </form>
+            <p class="auth-security-note"><span class="material-symbols-outlined" aria-hidden="true">verified_user</span> Your password is stored securely</p>
         </section>
+        <p class="auth-footer">Homesite Content Studio <span>·</span> Initial administrator setup</p>
     </main>
 </body>
 </html>
