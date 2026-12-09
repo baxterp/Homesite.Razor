@@ -1,4 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
+using Homesite.Razor.Helpers;
+using Microsoft.AspNetCore.Hosting;
 
 namespace Homesite.Razor.Services
 {
@@ -8,18 +10,19 @@ namespace Homesite.Razor.Services
 
     public sealed class SiteSettingsAuthorizationHandler : AuthorizationHandler<SiteSettingsAuthorizationRequirement>
     {
+        private readonly IWebHostEnvironment _environment;
+
+        public SiteSettingsAuthorizationHandler(IWebHostEnvironment environment)
+        {
+            _environment = environment;
+        }
+
         protected override Task HandleRequirementAsync(
             AuthorizationHandlerContext context,
             SiteSettingsAuthorizationRequirement requirement)
         {
-            //var siteSettings = SiteSettingsHelper.GetSiteSettingsData();
-
-            //if (siteSettings is not null && !siteSettings.AuthEnabled)
-            //{
-            //    context.Succeed(requirement);
-            //}
-            //else 
-            if (context.User.Identity?.IsAuthenticated == true)
+            var settings = SiteSettingsHelper.GetSiteSettingsData(_environment.ContentRootPath);
+            if (settings is not null && (!settings.AuthEnabled || context.User.Identity?.IsAuthenticated == true))
             {
                 context.Succeed(requirement);
             }

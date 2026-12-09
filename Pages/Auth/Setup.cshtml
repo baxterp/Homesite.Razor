@@ -1,0 +1,43 @@
+@page "/Auth/Setup"
+@model Homesite.Razor.Pages.Auth.SetupModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Set Up Admin Account</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body class="admin-theme">
+    <main class="container py-5" style="max-width: 32rem">
+        <section class="admin-main">
+            <h1 class="h3">Set Up Admin Account</h1>
+            <p>Create the first administrator account for this site.</p>
+            @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+            {
+                <div class="alert admin-notification admin-notification-error" role="alert">@Model.ErrorMessage</div>
+            }
+            <form method="post">
+                <input type="hidden" asp-for="ReturnUrl" />
+                <div class="mb-3">
+                    <label asp-for="UserName" class="form-label">Username</label>
+                    <input asp-for="UserName" class="form-control" autocomplete="username" required />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">Password</label>
+                    <input asp-for="Password" type="password" class="form-control" autocomplete="new-password" required />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label">Confirm password</label>
+                    <input asp-for="ConfirmPassword" type="password" class="form-control" autocomplete="new-password" required />
+                </div>
+                <button type="submit" class="btn btn-primary">Create admin account</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

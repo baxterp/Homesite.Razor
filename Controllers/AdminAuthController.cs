@@ -7,11 +7,11 @@ using Homesite.Razor.Services;
 
 namespace Homesite.Razor.Controllers
 {
-    public class DemoAdminAuthController : Controller
+    public class AdminAuthController : Controller
     {
         private readonly JsonAdminAuthenticationProvider _authenticationProvider;
 
-        public DemoAdminAuthController(JsonAdminAuthenticationProvider authenticationProvider)
+        public AdminAuthController(JsonAdminAuthenticationProvider authenticationProvider)
         {
             _authenticationProvider = authenticationProvider;
         }

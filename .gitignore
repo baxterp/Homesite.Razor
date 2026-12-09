@@ -377,3 +377,4 @@ FodyWeavers.xsd
 /DataFiles/Testimonials.json
 *.webp
 /DataFiles/Seo.json
+/DataFiles/SiteSettings.json

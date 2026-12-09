@@ -1,4 +1,10 @@
-﻿<!DOCTYPE html>
+﻿@using Homesite.Razor.Helpers
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Environment
+@{
+    var siteSettings = SiteSettingsHelper.GetSiteSettingsData(Environment.ContentRootPath);
+    var authenticationEnabled = siteSettings?.AuthEnabled == true;
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -38,6 +44,7 @@
                                 <li><a class="dropdown-item" asp-area="" asp-page="/Backend/ChatAssistant">Chat Assistant</a></li>
                                 <li><a class="dropdown-item" asp-area="" asp-page="/Backend/Testimonials">Testimonials</a></li>
                                 <li><a class="dropdown-item" asp-area="" asp-page="/Backend/Location">Location</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/Backend/SiteSettings">Site Settings</a></li>
 @*                                 <li><a class="dropdown-item" asp-area="" asp-page="/Backend/NewsWidgets/F1News">F1 News</a></li>
                                 <li><a class="dropdown-item" asp-area="" asp-page="/Backend/NewsWidgets/CryptoNews">Crypto News</a></li>
                                 <li><a class="dropdown-item" asp-area="" asp-page="/Backend/NewsWidgets/TechNews">Tech News</a></li>
@@ -47,6 +54,23 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-page="/Backend/ImageUpload">Upload Images</a>
                         </li>
+                        @if (authenticationEnabled && User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item d-flex align-items-center ms-sm-auto">
+                                <span class="nav-link text-dark">@User.Identity.Name</span>
+                            </li>
+                            <li class="nav-item">
+                                <form method="post" asp-page="/Auth/Logout" class="d-flex align-items-center h-100">
+                                    <button type="submit" class="nav-link text-dark border-0 bg-transparent">Sign out</button>
+                                </form>
+                            </li>
+                        }
+                        else if (authenticationEnabled)
+                        {
+                            <li class="nav-item ms-sm-auto">
+                                <a class="nav-link text-dark" asp-page="/Auth/Login">Sign in</a>
+                            </li>
+                        }
                     </ul>
                 </div>
             </div>

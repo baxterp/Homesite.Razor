@@ -1,11 +1,53 @@
 using Homesite.Razor.Helpers;
 using Homesite.Razor.Services;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddRazorPages();
+builder.Services.AddRazorPages(options =>
+{
+    foreach (var page in new[]
+    {
+        "/Backend/About",
+        "/Backend/ChatAssistant",
+        "/Backend/CustomCMS",
+        "/Backend/Hero",
+        "/Backend/ImageUpload",
+        "/Backend/Index",
+        "/Backend/Location",
+        "/Backend/NewsWidgets",
+        "/Backend/PublishedWork",
+        "/Backend/Services",
+        "/Backend/Testimonials",
+        "/Backend/SiteSettings"
+    })
+    {
+        options.Conventions.AuthorizePage(page, "AdminAccess");
+    }
+});
 builder.Services.AddControllers();
+builder.Services.AddSingleton<JsonAdminAuthenticationProvider>();
+builder.Services.AddSingleton<IAuthorizationHandler, SiteSettingsAuthorizationHandler>();
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("AdminAccess", policy =>
+    {
+        policy.AddRequirements(new SiteSettingsAuthorizationRequirement());
+    });
+});
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Auth/Login";
+        options.AccessDeniedPath = "/Auth/Denied";
+        options.Cookie.Name = "Homesite.AdminAuth";
+        options.SlidingExpiration = true;
+        options.ExpireTimeSpan = TimeSpan.FromHours(8);
+    });
+
+
 builder.Services.AddHttpClient<OpenAIService>();
 
 var app = builder.Build();
@@ -22,6 +64,7 @@ app.UseHttpsRedirection();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
