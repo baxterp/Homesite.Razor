@@ -95,7 +95,7 @@ body.admin-theme > .container {
 
 .admin-navbar .navbar-collapse {
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
 }
 
 .admin-navbar .navbar-nav {
@@ -155,7 +155,7 @@ body.admin-theme > .container {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    margin-left: 1rem;
+    margin-right: 1rem;
 }
 
 .admin-account-controls form {
@@ -466,7 +466,7 @@ body.admin-theme > .admin-content-container {
 
     .admin-account-controls {
         justify-content: flex-start;
-        margin: 0.75rem 0 0;
+        margin: 0 0 0.75rem;
         padding-top: 0.75rem;
         border-top: 1px solid var(--admin-border);
     }

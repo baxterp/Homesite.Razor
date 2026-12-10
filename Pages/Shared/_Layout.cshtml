@@ -30,6 +30,22 @@
                     <span class="admin-navbar-toggle-icon" aria-hidden="true"></span>
                 </button>
                 <div class="navbar-collapse collapse" id="admin-navbar-collapse">
+                    @if (authenticationEnabled)
+                    {
+                        <div class="admin-account-controls">
+                            @if (User.Identity?.IsAuthenticated == true)
+                            {
+                                <span class="admin-account-name"><span class="admin-account-avatar">@(User.Identity.Name?.Substring(0, 1).ToUpperInvariant())</span><span>@User.Identity.Name</span></span>
+                                <form method="post" asp-page="/Auth/Logout">
+                                    <button type="submit" class="admin-account-action"><span class="material-symbols-outlined" aria-hidden="true">logout</span>Sign out</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <a class="admin-account-action" asp-page="/Auth/Login"><span class="material-symbols-outlined" aria-hidden="true">login</span>Sign in</a>
+                            }
+                        </div>
+                    }
                     <ul class="navbar-nav admin-primary-nav">
                         <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-page="/Backend/Index"><span class="material-symbols-outlined" aria-hidden="true">dashboard</span>Dashboard</a>
@@ -56,19 +72,6 @@
                             </ul>
                         </li>
                     </ul>
-                    <div class="admin-account-controls">
-                        @if (authenticationEnabled && User.Identity?.IsAuthenticated == true)
-                        {
-                            <span class="admin-account-name"><span class="admin-account-avatar">@(User.Identity.Name?.Substring(0, 1).ToUpperInvariant())</span><span>@User.Identity.Name</span></span>
-                            <form method="post" asp-page="/Auth/Logout">
-                                <button type="submit" class="admin-account-action"><span class="material-symbols-outlined" aria-hidden="true">logout</span>Sign out</button>
-                            </form>
-                        }
-                        else if (authenticationEnabled)
-                        {
-                            <a class="admin-account-action" asp-page="/Auth/Login"><span class="material-symbols-outlined" aria-hidden="true">login</span>Sign in</a>
-                        }
-                    </div>
                 </div>
             </div>
         </nav>
