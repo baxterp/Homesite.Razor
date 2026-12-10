@@ -9,16 +9,17 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Baxter Homesite - Admin</title>
+    <title>@(ViewData["Title"] ?? "Admin") | Homesite Content Studio</title>
     <script type="importmap"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined" rel="stylesheet" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Homesite.Razor.styles.css" asp-append-version="true" />
 </head>
 <body class="admin-theme">
+    <a class="admin-skip-link" href="#admin-main-content">Skip to content</a>
     <header class="admin-header">
         <nav class="navbar navbar-expand-lg admin-navbar">
             <div class="container-fluid admin-navbar-inner">
@@ -76,14 +77,14 @@
             </div>
         </nav>
     </header>
-    <div class="admin-content-container">
+    <div class="admin-content-container" id="admin-main-content" tabindex="-1">
         @RenderBody()
     </div>
 
     <footer class="footer admin-footer">
         <div class="container admin-footer-inner">
-            <span>Homesite Content Studio <span class="admin-footer-separator">/</span> Admin workspace</span>
-            <a asp-area="" asp-page="/Privacy">Privacy</a>
+            <span><span class="admin-footer-brand">Homesite Content Studio</span> <span class="admin-footer-separator">/</span> Private administration workspace</span>
+            <span class="admin-footer-meta">&copy; @DateTime.UtcNow.Year <a asp-area="" asp-page="/Privacy">Privacy</a></span>
         </div>
     </footer>
 
