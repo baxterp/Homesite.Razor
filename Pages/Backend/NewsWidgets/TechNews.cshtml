@@ -29,7 +29,7 @@
                             <img src="@item.ImageURL" class="f1-news-image" alt="" />
                         }
                         <div class="f1-news-content">
-                            <h3 class="h4">@item.Title</h3>
+                            <h3 class="h4">@item.Title.Substring(0, Math.Min(item.Title.Length, 70))</h3>
                             @if (safeLink is not null)
                             {
                                 <a href="@safeLink" target="_blank" rel="noopener noreferrer" class="f1-news-article-link">Read article</a>
