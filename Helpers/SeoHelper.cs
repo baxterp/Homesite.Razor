@@ -35,6 +35,7 @@ namespace Homesite.Razor.Helpers
 
             return new SeoModel
             {
+                Favicon = "https://baxterpearson.co.uk/_frontend/favicon.svg",
                 Title = title,
                 Description = description,
                 Keywords = "Baxter Pearson, software engineer, fullstack developer, Microsoft developer, .NET developer, web developer, Coventry, UK",
