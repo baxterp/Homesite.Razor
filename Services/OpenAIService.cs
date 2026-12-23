@@ -1,10 +1,11 @@
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
+using DomainSecrestsStore.Client;
 
 namespace Homesite.Razor.Services;
 
-public sealed class OpenAIService(HttpClient httpClient, IConfiguration configuration)
+public sealed class OpenAIService(HttpClient httpClient, IConfiguration configuration, ISecretProvider secretProvider)
 {
     private const string ResponsesEndpoint = "https://api.openai.com/v1/responses";
     private const string DefaultModel = "gpt-5.2";
@@ -13,7 +14,9 @@ public sealed class OpenAIService(HttpClient httpClient, IConfiguration configur
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(prompt);
 
-        var apiKey = configuration["OpenAI:ApiKey"];
+        //var apiKey = configuration["OpenAI:ApiKey"];
+        var apiKey = await secretProvider.GetSecretAsync("OPENAI", cancellationToken);
+
         if (string.IsNullOrWhiteSpace(apiKey))
         {
             throw new InvalidOperationException("Configure the OpenAI API key using the 'OpenAI:ApiKey' setting.");

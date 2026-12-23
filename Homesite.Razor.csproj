@@ -23,6 +23,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Reference Include="DomainSecrestsStore.Client">
+      <HintPath>..\DomainSecretsStore-Solution\DomainSecrestsStore.Client\bin\Debug\net10.0\DomainSecrestsStore.Client.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
     <None Update="TextFiles\AssistantInstructions.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

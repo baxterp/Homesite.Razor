@@ -378,3 +378,4 @@ FodyWeavers.xsd
 *.webp
 /DataFiles/Seo.json
 /DataFiles/SiteSettings.json
+/appsettings.Production.json

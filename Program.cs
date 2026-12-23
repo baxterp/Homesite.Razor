@@ -1,3 +1,4 @@
+using DomainSecrestsStore.Client;
 using Homesite.Razor.Helpers;
 using Homesite.Razor.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -48,6 +49,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     });
 
 
+builder.Services.AddDomainSecrets(o => builder.Configuration.GetSection("SecretStore").Bind(o));
 builder.Services.AddHttpClient<OpenAIService>();
 
 var app = builder.Build();
