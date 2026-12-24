@@ -14,7 +14,6 @@ public sealed class OpenAIService(HttpClient httpClient, IConfiguration configur
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(prompt);
 
-        //var apiKey = configuration["OpenAI:ApiKey"];
         var apiKey = await secretProvider.GetSecretAsync("OPENAI", cancellationToken);
 
         if (string.IsNullOrWhiteSpace(apiKey))
